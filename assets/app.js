@@ -32,10 +32,10 @@ const weddingAlbum = new Swiper(albumSlider, {
     navigation: { prevEl: '#albumPrev', nextEl: '#albumNext' },
     pagination: { el: '#albumDots', clickable: true, bulletElement: 'button' },
     keyboard: { enabled: true, onlyInViewport: true },
-    mousewheel: { forceToAxis: false, thresholdDelta: 25, thresholdTime: 1150, sensitivity: 1 },
+    mousewheel: { forceToAxis: true, thresholdDelta: 25, thresholdTime: 1150, sensitivity: 1 },
     a11y: { prevSlideMessage: 'Ảnh trước', nextSlideMessage: 'Ảnh tiếp theo', paginationBulletMessage: 'Xem ảnh {{index}}' },
     on: { slideChange() {
-        document.querySelector('#albumPosition').textContent = (this.realIndex + 1) + ' / 5';
+        document.querySelector('#albumPosition').textContent = (this.realIndex + 1) + ' / ' + document.querySelectorAll('.album-item').length;
     } }
 });
 function syncAlbumPlayback() {
@@ -135,7 +135,7 @@ openButton.addEventListener('click', () => {
 });
 skipOpening.addEventListener('click', finishInvitationOpening);
 openingMotion.addEventListener('change', () => { if (openingMotion.matches) finishInvitationOpening(); });
-const ob = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show'); ob.unobserve(e.target) } }), { threshold: .14 }); document.querySelectorAll('.reveal').forEach(x => ob.observe(x)); const wedding = new Date('2026-12-12T16:30:00+07:00'); function tick() { let d = Math.max(0, wedding - new Date()), v = [Math.floor(d / 864e5), Math.floor(d / 36e5) % 24, Math.floor(d / 6e4) % 60, Math.floor(d / 1e3) % 60];['days', 'hours', 'mins', 'secs'].forEach((x, i) => document.querySelector('#' + x).textContent = String(v[i]).padStart(i ? 2 : 3, '0')) } tick(); setInterval(tick, 1000);
+const wedding = new Date('2026-12-12T16:30:00+07:00'); function tick() { let d = Math.max(0, wedding - new Date()), v = [Math.floor(d / 864e5), Math.floor(d / 36e5) % 24, Math.floor(d / 6e4) % 60, Math.floor(d / 1e3) % 60];['days', 'hours', 'mins', 'secs'].forEach((x, i) => document.querySelector('#' + x).textContent = String(v[i]).padStart(i ? 2 : 3, '0')) } tick(); setInterval(tick, 1000);
 
 document.querySelectorAll('[data-copy]').forEach(button => button.addEventListener('click', async () => {
             const original = button.textContent;
@@ -289,123 +289,6 @@ const groomVoice = document.querySelector('#groomVoice');
             if (event.key === 'ArrowRight') showPhoto(currentPhoto + 1);
         });
 
-const heartLayer = document.querySelector('#heartLayer');
-        const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-        let heartsStarted = false;
-
-        function createFloatingHeart() {
-            if (reduceMotion || document.hidden) return;
-            const heart = document.createElement('span');
-            heart.className = `floating-heart ${Math.random() > .72 ? 'gold' : Math.random() > .7 ? 'cream' : ''}`;
-            heart.textContent = Math.random() > .55 ? '♡' : '♥';
-            heart.style.left = `${4 + Math.random() * 92}%`;
-            heart.style.fontSize = `${20 + Math.random() * 20}px`;
-            heart.style.setProperty('--duration', `${8 + Math.random() * 7}s`);
-            heart.style.setProperty('--sway', `${-55 + Math.random() * 110}px`);
-            heart.style.setProperty('--rotate', `${-50 + Math.random() * 100}deg`);
-            heartLayer.appendChild(heart);
-            heart.addEventListener('animationend', () => heart.remove());
-        }
-
-        function startFloatingHearts() {
-            if (heartsStarted || reduceMotion) return;
-            heartsStarted = true;
-            createFloatingHeart();
-            setInterval(createFloatingHeart, innerWidth < 700 ? 1650 : 1100);
-        }
-
-        function burstHearts(x, y, amount = 7) {
-            if (reduceMotion) return;
-            for (let i = 0; i < amount; i++) {
-                const heart = document.createElement('span');
-                const angle = (Math.PI * 2 * i / amount) + Math.random() * .45;
-                const distance = 35 + Math.random() * 55;
-                heart.className = 'heart-burst';
-                heart.textContent = i % 2 ? '♡' : '♥';
-                heart.style.left = `${x}px`; heart.style.top = `${y}px`;
-                heart.style.setProperty('--x', `${Math.cos(angle) * distance}px`);
-                heart.style.setProperty('--y', `${Math.sin(angle) * distance - 20}px`);
-                heart.style.setProperty('--r', `${-60 + Math.random() * 120}deg`);
-                heart.style.setProperty('--size', `${11 + Math.random() * 10}px`);
-                document.body.appendChild(heart);
-                heart.addEventListener('animationend', () => heart.remove());
-            }
-        }
-
-        let lastTrailHeart = 0;
-        let lastTrailX = -100;
-        let lastTrailY = -100;
-
-        function createTrailHeart(x, y, isTouch) {
-            const heart = document.createElement('span');
-            heart.className = `heart-trail${isTouch ? ' touch' : ''}`;
-            heart.textContent = Math.random() > .45 ? '♥' : '♡';
-            heart.style.left = `${x}px`;
-            heart.style.top = `${y}px`;
-            heart.style.setProperty('--trail-x', `${-18 + Math.random() * 36}px`);
-            heart.style.setProperty('--trail-r', `${-28 + Math.random() * 56}deg`);
-            heart.style.setProperty('--trail-size', `${isTouch ? 18 + Math.random() * 10 : 15 + Math.random() * 9}px`);
-            document.body.appendChild(heart);
-            heart.addEventListener('animationend', () => heart.remove());
-        }
-
-        document.addEventListener('pointermove', event => {
-            if (reduceMotion || !document.body.classList.contains('invite-opened')) return;
-            const isTouch = event.pointerType === 'touch';
-            const now = performance.now();
-            const minDelay = isTouch ? 95 : 65;
-            const distance = Math.hypot(event.clientX - lastTrailX, event.clientY - lastTrailY);
-            if (now - lastTrailHeart < minDelay || distance < (isTouch ? 14 : 9)) return;
-            lastTrailHeart = now;
-            lastTrailX = event.clientX;
-            lastTrailY = event.clientY;
-            createTrailHeart(event.clientX, event.clientY, isTouch);
-        }, { passive: true });
-
-        function prepareTypedText(element) {
-            if (reduceMotion || element.dataset.typedReady) return;
-            element.dataset.typedReady = 'true';
-            element.setAttribute('aria-label', element.innerText.replace(/\s+/g, ' ').trim());
-            let characterIndex = 0;
-            const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
-            const textNodes = [];
-            while (walker.nextNode()) textNodes.push(walker.currentNode);
-
-            textNodes.forEach(node => {
-                if (!node.nodeValue.trim()) return;
-                const fragment = document.createDocumentFragment();
-                Array.from(node.nodeValue).forEach(character => {
-                    const span = document.createElement('span');
-                    span.className = 'typed-character';
-                    span.setAttribute('aria-hidden', 'true');
-                    span.textContent = character === ' ' ? '\u00a0' : character;
-                    span.style.setProperty('--character-delay', `${Math.min(characterIndex * 38, 1700)}ms`);
-                    fragment.appendChild(span);
-                    characterIndex++;
-                });
-                node.replaceWith(fragment);
-            });
-        }
-
-        const typedTexts = document.querySelectorAll('main h1, main h2, main h3, main .eyebrow, footer h2, footer .eyebrow');
-        typedTexts.forEach(prepareTypedText);
-        if (!reduceMotion) {
-            const typingObserver = new IntersectionObserver(entries => entries.forEach(entry => {
-                if (!entry.isIntersecting) return;
-                entry.target.classList.add('typing-visible');
-                typingObserver.unobserve(entry.target);
-            }), { threshold: .35, rootMargin: '0px 0px -6% 0px' });
-            const startTyping = () => typedTexts.forEach(element => typingObserver.observe(element));
-            document.addEventListener('invitation:opened', startTyping, { once: true });
-        }
-
-        document.addEventListener('invitation:opened', startFloatingHearts, { once: true });
-        document.addEventListener('click', event => {
-            const target = event.target.closest('button,.album-item,.outline,.submit');
-            if (!target || target.id === 'open') return;
-            burstHearts(event.clientX, event.clientY, target.classList.contains('album-item') ? 10 : 6);
-        });
-
 const scratchCard = document.querySelector('#scratchCard');
 const scratchCanvas = document.querySelector('#scratchCanvas');
 if (scratchCard && scratchCanvas) {
@@ -422,14 +305,14 @@ if (scratchCard && scratchCanvas) {
         scratchCanvas.height = Math.round(rect.height * ratio);
         scratchContext.setTransform(ratio, 0, 0, ratio, 0, 0);
         const gradient = scratchContext.createLinearGradient(0, 0, rect.width, rect.height);
-        gradient.addColorStop(0, '#c6ad7e'); gradient.addColorStop(.5, '#e2cfaa'); gradient.addColorStop(1, '#aa8d60');
+        gradient.addColorStop(0, '#ead6b9'); gradient.addColorStop(.5, '#f7ebd9'); gradient.addColorStop(1, '#d9bc94');
         scratchContext.globalCompositeOperation = 'source-over';
         scratchContext.fillStyle = gradient; scratchContext.fillRect(0, 0, rect.width, rect.height);
         scratchContext.fillStyle = 'rgba(255,255,255,.16)';
         for (let i = 0; i < 130; i++) {
             scratchContext.beginPath(); scratchContext.arc(Math.random()*rect.width,Math.random()*rect.height,Math.random()*2.2,0,Math.PI*2); scratchContext.fill();
         }
-        scratchContext.fillStyle = '#fffaf0'; scratchContext.textAlign = 'center';
+        scratchContext.fillStyle = '#654c35'; scratchContext.textAlign = 'center';
         scratchContext.font = `italic ${Math.min(42, rect.width/16)}px Lora, Georgia, serif`;
         scratchContext.fillText('Một lời hẹn ước dành cho bạn', rect.width/2, rect.height/2);
         scratchContext.font = '500 12px "Be Vietnam Pro", Arial, sans-serif';
