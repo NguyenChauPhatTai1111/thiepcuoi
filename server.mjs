@@ -5,7 +5,10 @@ import { dirname, resolve, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = dirname(fileURLToPath(import.meta.url));
-const databasePath = process.env.WEDDING_DB || resolve(root, 'data/wedding.sqlite');
+const databasePath = process.env.WEDDING_DB ||
+    (process.env.VERCEL
+        ? '/tmp/wedding.sqlite'
+        : resolve(root, 'data/wedding.sqlite'));
 mkdirSync(dirname(databasePath), { recursive: true });
 const db = new DatabaseSync(databasePath);
 db.exec(`PRAGMA journal_mode=WAL;
@@ -61,6 +64,6 @@ const server = http.createServer(async (req, res) => {
         else res.end();
     }
 });
-server.listen(Number(process.env.PORT || 3000), process.env.HOST || '127.0.0.1', () => {
+server.listen(Number(process.env.PORT || 3000), process.env.HOST || '0.0.0.0', () => {
     console.log('Wedding invitation listening on port ' + server.address().port);
 });
