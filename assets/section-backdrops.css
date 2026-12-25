@@ -1,0 +1,20 @@
+/* The couple's photographs, softly faded into the paper behind selected sections. */
+main .section-photo { position:relative; isolation:isolate; }
+main .section-photo::before { content:''; display:block; position:absolute; z-index:-1; inset:0; background-image:var(--section-photo); background-size:cover; background-repeat:no-repeat; background-position:var(--section-photo-position,center); opacity:var(--section-photo-opacity,.08); pointer-events:none; -webkit-mask-image:var(--section-photo-mask,linear-gradient(90deg,#000,transparent 95%)); mask-image:var(--section-photo-mask,linear-gradient(90deg,#000,transparent 95%)); }
+main #announcement.section-photo { --section-photo:url('photos/flowers.jpg'); --section-photo-opacity:.11; --section-photo-position:left 40%; --section-photo-mask:linear-gradient(90deg,#000,transparent 80%); }
+main #announcement.section-photo::before { width:65%; }
+main #story.section-photo { --section-photo:url('photos/veil.jpg'); --section-photo-opacity:.055; --section-photo-position:70% bottom; --section-photo-mask:linear-gradient(0deg,#000,transparent 92%); }
+main #story.section-photo::before { inset:auto 0 0 auto; width:58%; height:78%; background-size:contain; }
+main .countdown.section-photo { --section-photo:url('photos/seaside.jpg'); --section-photo-opacity:.13; --section-photo-position:center 57%; --section-photo-mask:linear-gradient(90deg,#000,transparent 90%); }
+main #dresscode.section-photo { --section-photo:url('photos/together.jpg'); --section-photo-opacity:.075; --section-photo-position:right 35%; --section-photo-mask:linear-gradient(270deg,#000,transparent 85%); }
+main #dresscode.section-photo::before { left:38%; }
+main #guest-notes.section-photo { --section-photo:url('photos/forever.jpg'); --section-photo-opacity:.09; --section-photo-position:center 62%; --section-photo-mask:linear-gradient(90deg,#000,transparent 85%); }
+main #rsvp.section-photo { --section-photo:url('photos/walk.jpg'); --section-photo-opacity:.055; --section-photo-position:left 45%; --section-photo-mask:linear-gradient(90deg,#000,transparent 70%); }
+@media(max-width:700px) {
+    main #announcement.section-photo::before { width:85%; }
+    main #story.section-photo::before { width:100%; height:58%; background-position:center bottom; }
+    main #dresscode.section-photo::before { left:0; }
+    main #dresscode.section-photo { --section-photo-mask:linear-gradient(0deg,#000,transparent 85%); }
+    main .countdown.section-photo { --section-photo-position:55% center; }
+    main #rsvp.section-photo { --section-photo-mask:linear-gradient(180deg,#000,transparent 75%); }
+}

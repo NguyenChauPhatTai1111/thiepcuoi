@@ -12,7 +12,7 @@ function updateMusicState(active) {
     music.classList.toggle('playing', active);
     music.setAttribute('aria-pressed', String(active));
     music.setAttribute('aria-label', active ? 'Tắt nhạc' : 'Bật nhạc');
-    music.textContent = active ? '♪' : '♫';
+    window.WeddingIcons.set(music, active ? 'music' : 'music-off');
     music.title = active ? 'Tắt nhạc nền' : 'Bật nhạc nền';
 }
 function setMusicVolume(volume) {

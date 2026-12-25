@@ -1,8 +1,15 @@
 {
   "name": "tai-nhan-wedding",
   "private": true,
+  "type": "module",
+  "engines": { "node": "24.x" },
   "scripts": {
-    "start": "node server.mjs",
-    "test": "node --test tests/guestbook.test.mjs"
+    "start": "node --env-file-if-exists=.env.local server.mjs",
+    "test": "node --test tests/guestbook.test.mjs tests/wish-store.test.mjs",
+    "test:apache": "node --test tests/apache-guestbook.test.mjs",
+    "build": "node scripts/build-site.mjs"
+  },
+  "dependencies": {
+    "@vercel/blob": "3.0.1"
   }
 }

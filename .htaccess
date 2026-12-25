@@ -1,0 +1,17 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    # Works both at the domain root and inside /thiepcuoichinh/.
+    RewriteRule ^api/wishes/?$ api/wishes.php [END]
+    RewriteRule ^(?:data|lib|node_modules|tests|scripts|design-preview|deploy|public-site|dist)(?:/|$) - [F,END]
+    RewriteRule ^(?:server\.mjs|package(?:-lock)?\.json|vercel\.json|README\.md|DEPLOY_VERCEL\.md)$ - [F,END]
+</IfModule>
+<IfModule mod_headers.c>
+    <FilesMatch "\.html$">
+        Header set Cache-Control "no-cache, must-revalidate"
+    </FilesMatch>
+</IfModule>
+<IfModule mod_authz_core.c>
+    <FilesMatch "^(?:\.env(?:\..*)?|responses\.json(?:\..*)?|.*\.sqlite(?:-.*)?|.*\.lock)$">
+        Require all denied
+    </FilesMatch>
+</IfModule>

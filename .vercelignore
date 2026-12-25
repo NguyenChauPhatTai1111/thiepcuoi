@@ -1,0 +1,10 @@
+.preview-browser/
+design-preview/
+data/
+tests/
+deploy/
+public-site/
+dist/
+.env*
+api/wishes.php
+.htaccess

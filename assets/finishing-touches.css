@@ -1,0 +1,82 @@
+/* Warm sunset entrance and restrained, consistent interaction details. */
+#cover { isolation:isolate; background:#ecdfcf; padding:38px 28px; }
+#cover::before { content:''; display:block; position:absolute; inset:0; z-index:-2; background:linear-gradient(120deg,#fff5e64d,#edd7c270),url('photos/seaside.jpg') center 56%/cover; pointer-events:none; }
+#cover .cover-card { width:min(100%,1020px); max-width:none; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); gap:55px; padding:38px 52px; border:1px solid #ffffffb3; border-radius:7px; background:transparent; box-shadow:0 22px 70px #6b47252b; backdrop-filter:blur(5px); -webkit-backdrop-filter:blur(5px); }
+#cover .welcome-photo { width:100%; max-width:360px; height:460px; justify-self:center; border-radius:180px 180px 3px 3px; }
+#cover .welcome-photo img { transition:scale .65s ease; }
+#cover .welcome-copy { padding:0; }
+#cover .cover-kicker { color:#9a8067; margin-bottom:18px; font-size:8px; }
+#cover .cover-card h1 { color:#624d3e; font-size:53px; line-height:1.06; }
+#cover .cover-card h1 span { color:#a18b72; font-size:24px; margin:6px 0 9px; }
+#cover .cover-date { margin-top:18px; color:#8a725c; font-size:11px; line-height:1.9; }
+#cover .cover-date small { display:inline-block; font-size:9px; letter-spacing:.055em; }
+#cover .cover-invitation { margin-top:12px; color:#9a826c; font-size:14px; }
+.welcome-memories { display:flex; align-items:center; justify-content:center; gap:9px; margin:17px auto 0; }
+#cover .welcome-memory { display:block; flex:none; width:63px; height:76px; padding:3px; margin:0; border:1px solid #e6d9c8; border-radius:3px; background:#fffcf6; box-shadow:0 3px 10px #8c694915; overflow:hidden; transition:translate .22s ease,box-shadow .22s ease; }
+#cover .welcome-memory:nth-child(2) { translate:0 -4px; }
+#cover .welcome-memory img { display:block; width:100%; height:100%; object-fit:cover; object-position:center; border-radius:1px; }
+#cover .open-btn { margin-top:20px; min-height:48px; padding:13px 29px; background:#8e6a4d; border-color:#8e6a4d; color:#fffaf2; border-radius:3px; transition:background .2s ease,box-shadow .2s ease,translate .2s ease; }
+#cover .open-btn:focus-visible { outline-color:#9b7653; }
+#cover .opening-status { min-height:16px; margin-top:8px; color:#9b826b; font-size:10px; }
+main .family-card[data-person="bride"] .person-photo { transform:scale(1.5); transform-origin:54% 34%; }
+
+/* Reset the older solid hover fill before applying the quieter link treatment. */
+main a.outline,main a.outline:hover,main a.outline:active,main a.outline:focus { background:transparent; color:#796b59; border:0; border-bottom:1px solid #b7ac99; box-shadow:none; border-radius:0; }
+main a.outline { min-height:40px; padding:9px 0; text-decoration:none; font-size:10px; letter-spacing:.08em; }
+main a.text-link,main button.story-open,main .wish-retry,main .wish-autoplay { transition:color .2s ease,border-color .2s ease; }
+.icon-link-mark .ui-icon,#cover .open-btn .ui-icon { transition:translate .22s ease; }
+main .photo-frame img { transition:scale .6s ease; }
+main .photo-frame:focus-visible,#cover .welcome-memory:focus-visible { outline:2px solid #a28a6b; outline-offset:5px; }
+main .outline:focus-visible,main .text-link:focus-visible,main .wish-retry:focus-visible,main .wish-autoplay:focus-visible { outline:2px solid #a28a6b; outline-offset:5px; }
+body > .music,main .album-controls button,.lightbox-close,.lightbox-nav { transition:background .2s ease,border-color .2s ease,box-shadow .2s ease; }
+main .rsvp .submit { transition:background .2s ease,box-shadow .2s ease; }
+main .guest-faq summary { transition:color .2s ease; }
+@media(hover:hover) and (pointer:fine) {
+    #cover .welcome-photo:hover img { scale:1.025; }
+    #cover .welcome-memory:hover { translate:0 -3px; box-shadow:0 5px 14px #8c694925; }
+    #cover .welcome-memory:nth-child(2):hover { translate:0 -7px; }
+    #cover .open-btn:hover { background:#79573e; border-color:#79573e; box-shadow:0 5px 18px #8e6a4d26; translate:0 -1px; }
+    #cover .open-btn:hover .ui-icon { translate:2px -2px; }
+    main a.outline:hover,main a.text-link:hover,main button.story-open:hover { background:transparent; color:#8f694a; border-bottom-color:#977954; }
+    main .icon-link:hover .icon-link-mark .ui-icon { translate:2px -2px; }
+    main .photo-frame:hover img { scale:1.025; }
+    body > .music:hover,main .album-controls button:hover { background:#f2ebe0; border-color:#b7aa94; box-shadow:0 4px 14px #8c69491a; }
+    body > .lightbox .lightbox-close:hover,body > .lightbox .lightbox-nav:hover { background:#ffffff0d; border-color:#f8efd699; }
+    main .rsvp .submit:hover { background:#7b6c56; box-shadow:0 4px 14px #6b55381f; }
+    main .guest-faq summary:hover { color:#8f694a; }
+}
+@media(hover:none) {
+    #cover .open-btn:hover { background:#8e6a4d; border-color:#8e6a4d; box-shadow:none; }
+    main button.story-open:hover { color:#777267; border-color:#b3bba8; }
+}
+#cover .open-btn:active,main .rsvp .submit:active { opacity:.88; }
+main a.outline:active,main button.story-open:active { color:#9c795a; }
+@media(max-width:700px) {
+    #cover { padding:20px 18px max(20px,env(safe-area-inset-bottom,0px)); }
+    #cover .cover-card { width:min(100%,390px); grid-template-columns:minmax(0,1fr); gap:18px; padding:23px 20px 16px; border-radius:6px; }
+    #cover .welcome-photo { width:min(50vw,185px); height:min(26svh,220px); border-radius:100px 100px 3px 3px; }
+    #cover .cover-kicker { font-size:8px; margin-bottom:12px; letter-spacing:.12em; }
+    #cover .cover-card h1 { font-size:36px; line-height:1.12; }
+    #cover .cover-card h1 span { display:inline; font-size:22px; margin:0 5px; }
+    #cover .cover-date { margin-top:12px; font-size:10px; }
+    #cover .cover-date small { font-size:8px; }
+    #cover .cover-invitation { margin-top:10px; font-size:13px; }
+    .welcome-memories { margin-top:14px; gap:8px; }
+    #cover .welcome-memory { width:51px; height:60px; }
+    #cover .open-btn { margin-top:16px; min-height:46px; padding:12px 25px; }
+    #cover .opening-status { min-height:14px; margin-top:6px; font-size:9px; }
+    main a.outline { min-height:44px; }
+}
+@media(max-height:700px) and (max-width:700px) {
+    #cover { padding-block:12px; }
+    #cover .cover-card { gap:14px; padding:18px 18px 12px; }
+    #cover .welcome-photo { height:23svh; width:150px; }
+    #cover .cover-card h1 { font-size:32px; }
+    #cover .cover-kicker { margin-bottom:8px; }
+    #cover .welcome-memory { width:45px; height:51px; }
+    #cover .cover-invitation { margin-top:7px; }
+}
+@media(prefers-reduced-motion:reduce) {
+    #cover .welcome-photo img,#cover .welcome-memory,#cover .open-btn,main .photo-frame img,.icon-link-mark .ui-icon,#cover .open-btn .ui-icon { transition:none; }
+    #cover .welcome-memory:nth-child(2) { translate:none; }
+}

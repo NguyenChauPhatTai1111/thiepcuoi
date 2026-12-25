@@ -1,0 +1,20 @@
+/* An understated still life balances the compact, text-only milestones. */
+main .love-story { align-items:start; }
+.story-heading { position:sticky; top:55px; align-self:start; min-width:0; }
+.story-rings { width:min(100%,340px); margin:38px 0 0; }
+.story-rings > .photo-frame { overflow:hidden; border-radius:160px 160px 3px 3px; }
+.story-rings img { display:block; width:100%; height:auto; aspect-ratio:1/1; object-fit:cover; object-position:center 54%; border-radius:160px 160px 3px 3px; }
+.story-rings figcaption { margin:20px 0 0; color:#898b7c; font:400 17px/1.6 'Old Standard TT',Georgia,serif; letter-spacing:-.02em; text-align:center; }
+.story-rings figcaption em { font-family:'Playfair Display',Georgia,serif; font-size:21px; font-weight:400; color:#747c68; }
+main .story-list { padding-top:20px; }
+main .story-list li { padding:24px 0 22px; }
+main button.story-open { display:inline-flex; align-items:center; min-height:40px; margin-top:8px; padding:6px 0; color:#737e66; border-bottom:1px solid #b3bba8; font-size:11px; line-height:1.6; letter-spacing:.025em; }
+main button.story-open:hover { color:#414d37; border-color:#758567; }
+@media(max-width:700px) {
+    .story-heading { position:static; }
+    .story-rings { width:min(72%,260px); margin:30px auto 36px; }
+    .story-rings figcaption { margin-top:16px; font-size:16px; }
+    .story-rings figcaption em { font-size:19px; }
+    main .story-list { padding-top:4px; }
+    main button.story-open { min-height:44px; }
+}

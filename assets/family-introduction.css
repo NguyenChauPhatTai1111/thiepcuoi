@@ -1,0 +1,30 @@
+/* Individual portraits and family names, presented with quiet, respectful type. */
+main .family-introduction { padding-block:95px 110px; background:#f8f6f0; }
+.family-heading { max-width:860px; margin:0 auto 55px; text-align:center; }
+main .family-heading h2 { font-size:clamp(37px,4.8vw,64px); margin:18px 0 0; letter-spacing:-.045em; }
+main .family-heading h2 em { color:#929482; font-size:.8em; }
+.family-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(40px,8vw,120px); max-width:860px; margin:0 auto; }
+.family-card { min-width:0; text-align:center; }
+.family-portrait { width:min(100%,300px); margin:0 auto; overflow:hidden; border-radius:150px 150px 3px 3px; background:#eee9e5; }
+.family-portrait > .photo-frame { width:100%; margin:0; border-radius:inherit; }
+main .family-card .person-photo { display:block; width:100%; height:auto; aspect-ratio:4/5; margin:0; object-fit:cover; object-position:center 24%; border-radius:inherit; }
+.family-details { max-width:345px; margin:25px auto 0; }
+main .family-details > .eyebrow { margin:0 0 11px; color:#8a8b7b; }
+main .family-details h3 { margin:0; color:#514b42; font:400 clamp(32px,3.4vw,45px)/1.16 'Old Standard TT',Georgia,serif; letter-spacing:-.035em; }
+.family-surname { display:block; margin-bottom:3px; font-size:.6em; line-height:1.45; letter-spacing:-.015em; }
+.family-parents { display:grid; grid-template-columns:minmax(0,1fr); gap:16px; margin:24px 0 0; padding:22px 0 0; border-top:1px solid #d8d8cb; }
+.family-parents > div { min-width:0; }
+.family-parents dt { margin:0 0 5px; color:#919080; font:400 10px/1.7 'DM Sans',Arial,sans-serif; letter-spacing:.08em; }
+.family-parents dd { margin:0; color:#686858; font:400 20px/1.5 'Old Standard TT',Georgia,serif; overflow-wrap:break-word; }
+.family-parents .memorial-parent dt { font-style:italic; }
+@media(max-width:700px) {
+    main .family-introduction { padding:75px 8% 85px; }
+    .family-heading { margin-bottom:40px; }
+    main .family-heading h2 { font-size:clamp(33px,8.5vw,48px); }
+    .family-grid { grid-template-columns:minmax(0,1fr); gap:62px; }
+    .family-portrait { width:min(82%,290px); }
+    .family-details { width:min(100%,310px); margin-top:23px; }
+    main .family-details h3 { font-size:40px; }
+    .family-parents { margin-top:22px; padding-top:20px; gap:16px; }
+    .family-parents dd { font-size:20px; }
+}

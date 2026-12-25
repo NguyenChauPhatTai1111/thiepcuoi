@@ -18,44 +18,16 @@ window.addEventListener('pageshow', scheduleReadingProgress);
 new ResizeObserver(scheduleReadingProgress).observe(document.body);
 updateReadingProgress();
 
-// Swiper album: natural-color slides, automatic playback and touch navigation.
-const albumSlider = document.querySelector('#albumSlider');
-const albumMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const albumPause = document.querySelector('#albumAutoplay');
-let albumPaused = albumMotion.matches;
-let albumVisible = false;
-const weddingAlbum = new Swiper(albumSlider, {
-    slidesPerView: 1.18, centeredSlides: true, spaceBetween: 18,
-    loop: true, speed: albumMotion.matches ? 0 : 1100, grabCursor: true,
-    autoplay: { delay: 3200, disableOnInteraction: false, pauseOnMouseEnter: true },
-    breakpoints: { 700: { slidesPerView: 2.2, spaceBetween: 28 }, 1100: { slidesPerView: 2.6, spaceBetween: 36 } },
-    navigation: { prevEl: '#albumPrev', nextEl: '#albumNext' },
-    pagination: { el: '#albumDots', clickable: true, bulletElement: 'button' },
-    keyboard: { enabled: true, onlyInViewport: true },
-    mousewheel: { forceToAxis: true, thresholdDelta: 25, thresholdTime: 1150, sensitivity: 1 },
-    a11y: { prevSlideMessage: 'Ảnh trước', nextSlideMessage: 'Ảnh tiếp theo', paginationBulletMessage: 'Xem ảnh {{index}}' },
-    on: { slideChange() {
-        document.querySelector('#albumPosition').textContent = (this.realIndex + 1) + ' / ' + document.querySelectorAll('.album-item').length;
-    } }
-});
-function syncAlbumPlayback() {
-    const blocked = albumPaused || albumMotion.matches || !albumVisible || document.hidden ||
-        document.body.classList.contains('lock');
-    if (blocked) weddingAlbum.autoplay.stop(); else weddingAlbum.autoplay.start();
-    albumPause.textContent = albumPaused || albumMotion.matches ? 'Phát album' : 'Tạm dừng album';
-    albumPause.setAttribute('aria-pressed', String(albumPaused || albumMotion.matches));
-}
-new IntersectionObserver(entries => { albumVisible = entries[0].isIntersecting; syncAlbumPlayback(); }, { threshold: .15 }).observe(albumSlider);
-new MutationObserver(syncAlbumPlayback).observe(document.body, { attributes: true, attributeFilter: ['class'] });
-document.addEventListener('visibilitychange', syncAlbumPlayback);
-albumMotion.addEventListener('change', () => { albumPaused = albumMotion.matches; weddingAlbum.params.speed = albumMotion.matches ? 0 : 1100; syncAlbumPlayback(); });
-albumPause.addEventListener('click', () => { albumPaused = !albumPaused; syncAlbumPlayback(); });
-albumSlider.addEventListener('focusin', () => weddingAlbum.autoplay.stop());
-albumSlider.addEventListener('focusout', () => setTimeout(() => { if (!albumSlider.contains(document.activeElement)) syncAlbumPlayback(); }, 0));
-syncAlbumPlayback();
+// Continuous album and the shared photograph viewer live in photo-experience.js.
 
 const cover = document.querySelector('#cover');
-addEventListener('load', () => setTimeout(() => document.querySelector('.loader').classList.add('hide'), 600));
+const loaderStarted = performance.now();
+function dismissLoader() {
+    setTimeout(() => document.querySelector('.loader').classList.add('hide'), Math.max(0, 1200 - (performance.now() - loaderStarted)));
+}
+addEventListener('load', dismissLoader, { once:true });
+// Keep the invitation usable when an external font or resource loads slowly.
+setTimeout(dismissLoader, 8000);
 const openingMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const openButton = document.querySelector('#open');
 const skipOpening = document.querySelector('#skipOpening');
@@ -67,38 +39,10 @@ invitationBackground.forEach(element => { element.inert = true; });
 let openingStarted = false;
 let openingFinished = false;
 let openingTimer;
-let invitationZoom;
-const openingCopyTimers = [];
-function zoomIntoInvitation() {
-    if (openingFinished) return;
-    if (openingMotion.matches) { finishInvitationOpening(); return; }
-    const stage = cover.querySelector('.invitation-stage');
-    const paper = cover.querySelector('.invitation-paper');
-    const bounds = paper.getBoundingClientRect();
-    const stageBounds = stage.getBoundingClientRect();
-    const centerX = bounds.left + bounds.width / 2;
-    const centerY = bounds.top + bounds.height / 2;
-    // Scale the actual paper to fill this viewport, including tall mobile screens.
-    const scale = Math.max(innerWidth / bounds.width, innerHeight / bounds.height) * 1.04;
-    const x = innerWidth / 2 - centerX;
-    const y = innerHeight / 2 - centerY;
-    stage.style.transformOrigin = `${centerX - stageBounds.left}px ${centerY - stageBounds.top}px`;
-    cover.classList.add('is-zooming');
-    document.body.classList.add('invitation-entering');
-    invitationZoom = stage.animate([
-        { transform: 'translate(0, 0) scale(1)' },
-        { transform: `translate(${x}px, ${y}px) scale(${scale})` }
-    ], { duration: 3250, easing: 'cubic-bezier(.42, 0, .16, 1)', fill: 'forwards' });
-    invitationZoom.onfinish = finishInvitationOpening;
-    // Keep the invitation usable if an animation completion event is interrupted.
-    openingTimer = setTimeout(finishInvitationOpening, 3500);
-}
 function finishInvitationOpening() {
     if (!openingStarted || openingFinished) return;
     openingFinished = true;
     clearTimeout(openingTimer);
-    openingCopyTimers.forEach(clearTimeout);
-    if (invitationZoom) invitationZoom.onfinish = null;
     cover.classList.add('open');
     cover.inert = true;
     window.scrollTo({ top: 0, behavior: 'instant' });
@@ -111,31 +55,19 @@ function finishInvitationOpening() {
     document.dispatchEvent(new CustomEvent('invitation:opened'));
     setTimeout(() => {
         cover.remove();
-        invitationZoom?.cancel();
-    }, openingMotion.matches ? 180 : 1150);
-    setTimeout(() => document.body.classList.remove('invitation-entering'), 2700);
+    }, openingMotion.matches ? 80 : 750);
 }
 openButton.addEventListener('click', () => {
     if (openingStarted) return;
     openingStarted = true;
     openButton.disabled = true;
-    // Continue from the current floating pose instead of snapping back on click.
-    const book = cover.querySelector('.invitation-book');
-    book.style.setProperty('--invitation-start', getComputedStyle(book).transform);
     cover.classList.add('is-opening');
-    openingStatus.textContent = 'Một lời mời, dành riêng cho bạn…';
-    skipOpening.hidden = false;
-    skipOpening.focus({ preventScroll: true });
-    openingCopyTimers.push(
-        setTimeout(() => { if (!openingFinished) openingStatus.textContent = 'Cánh thiệp đang mở…'; }, 850),
-        setTimeout(() => { if (!openingFinished) openingStatus.textContent = 'Mời bạn bước vào ngày vui ♡'; }, 3350)
-    );
-    openingTimer = setTimeout(openingMotion.matches ? finishInvitationOpening : zoomIntoInvitation,
-        openingMotion.matches ? 150 : 5000);
+    openingStatus.textContent = 'Mời bạn cùng chung vui…';
+    openingTimer = setTimeout(finishInvitationOpening, openingMotion.matches ? 0 : 180);
 });
 skipOpening.addEventListener('click', finishInvitationOpening);
 openingMotion.addEventListener('change', () => { if (openingMotion.matches) finishInvitationOpening(); });
-const wedding = new Date('2026-12-12T16:30:00+07:00'); function tick() { let d = Math.max(0, wedding - new Date()), v = [Math.floor(d / 864e5), Math.floor(d / 36e5) % 24, Math.floor(d / 6e4) % 60, Math.floor(d / 1e3) % 60];['days', 'hours', 'mins', 'secs'].forEach((x, i) => document.querySelector('#' + x).textContent = String(v[i]).padStart(i ? 2 : 3, '0')) } tick(); setInterval(tick, 1000);
+const wedding = new Date(document.querySelector('.countdown').dataset.weddingDate); function tick() { let d = Math.max(0, wedding - new Date()), v = [Math.floor(d / 864e5), Math.floor(d / 36e5) % 24, Math.floor(d / 6e4) % 60, Math.floor(d / 1e3) % 60];['days', 'hours', 'mins', 'secs'].forEach((x, i) => document.querySelector('#' + x).textContent = String(v[i]).padStart(i ? 2 : 3, '0')) } tick(); setInterval(tick, 1000);
 
 document.querySelectorAll('[data-copy]').forEach(button => button.addEventListener('click', async () => {
             const original = button.textContent;
@@ -148,100 +80,6 @@ document.querySelectorAll('[data-copy]').forEach(button => button.addEventListen
             setTimeout(() => button.textContent = original, 2500);
         }));
 
-const secretInvite = document.querySelector('#secretInvite');
-        const surprise = document.querySelector('#surprise');
-        const voiceState = document.querySelector('#voiceState');
-        let secretTimer;
-
-        document.addEventListener('invitation:opened', () => {
-            secretTimer = setTimeout(() => secretInvite.classList.add('show'), innerWidth <= 700 ? 1700 : 4500);
-
-
-        });
-
-        function speakThanks() {
-            // ================================================================
-            // NHÚNG GIỌNG THẬT TẠI: assets/loi-cam-on.mp3
-            // Chỉ cần chép MP3 vào thư mục assets. Nếu chưa có file,
-            // thiệp tự chuyển sang giọng máy tiếng Việt vi-VN bên dưới.
-            // ================================================================
-            const recordedThanks = document.querySelector('#thankYouAudio');
-            if (recordedThanks && recordedThanks.readyState > 0) {
-                if (playing) setMusicVolume(8);
-                recordedThanks.currentTime = 0;
-                recordedThanks.onplay = () => voiceState.textContent = 'Phát Tài và Mỹ Nhàn đang gửi lời cảm ơn…';
-                recordedThanks.onended = () => {
-                    voiceState.textContent = 'Hẹn gặp bạn tại ngày chung đôi ♡';
-                    if (playing) setMusicVolume(100);
-                };
-                recordedThanks.play().catch(() => speakVietnameseFallback());
-                return;
-            }
-            speakVietnameseFallback();
-        }
-
-        function speakVietnameseFallback() {
-            if (!('speechSynthesis' in window)) {
-                voiceState.textContent = 'Lời cảm ơn từ Phát Tài & Mỹ Nhàn ♡';
-                return;
-            }
-            speechSynthesis.cancel();
-            const musicWasPlaying = playing;
-            if (musicWasPlaying) setMusicVolume(8);
-            voiceState.textContent = 'Phát Tài và Mỹ Nhàn đang gửi lời cảm ơn…';
-            const lines = [
-                'Phát Tài và Mỹ Nhàn, xin chân thành cảm ơn bạn.',
-                'Cảm ơn bạn, đã dành thời gian đến chung vui cùng chúng mình.',
-                'Sự hiện diện, và tình cảm của bạn, chính là món quà ý nghĩa nhất, trong ngày đặc biệt này.',
-                'Hẹn gặp bạn, tại ngày chung đôi nhé!'
-            ];
-            const voices = speechSynthesis.getVoices();
-            // Ưu tiên giọng Google Tiếng Việt trên Chrome/Android.
-            // Link translate.google.com là trang web, không phải file audio để nhúng trực tiếp.
-            const vietnameseVoice = voices.find(voice =>
-                voice.lang.toLowerCase().startsWith('vi') && voice.name.toLowerCase().includes('google')
-            ) || voices.find(voice =>
-                voice.lang.toLowerCase() === 'vi-vn' && voice.name.toLowerCase().includes('tiếng việt')
-            ) || voices.find(voice => voice.lang.toLowerCase() === 'vi-vn')
-                || voices.find(voice => voice.lang.toLowerCase().startsWith('vi'));
-            let index = 0;
-            function speakNextLine() {
-                if (index >= lines.length) {
-                    voiceState.textContent = 'Hẹn gặp bạn tại ngày chung đôi ♡';
-                    if (musicWasPlaying) setMusicVolume(100);
-                    return;
-                }
-                const message = new SpeechSynthesisUtterance(lines[index++]);
-                message.lang = 'vi-VN'; message.rate = .72; message.pitch = 1; message.volume = 1;
-                if (vietnameseVoice) message.voice = vietnameseVoice;
-                message.onend = () => setTimeout(speakNextLine, 380);
-                message.onerror = () => setTimeout(speakNextLine, 250);
-                speechSynthesis.speak(message);
-            }
-            setTimeout(speakNextLine, 250);
-        }
-
-        secretInvite.addEventListener('click', () => {
-            clearTimeout(secretTimer); secretInvite.classList.remove('show');
-            surprise.classList.add('open'); surprise.setAttribute('aria-hidden', 'false');
-            document.body.classList.add('lock'); setTimeout(speakThanks, 650);
-        });
-        document.querySelector('#mobileSecretTrigger')?.addEventListener('click', () => secretInvite.click());
-
-        function closeSurprise() {
-            surprise.classList.remove('open'); surprise.setAttribute('aria-hidden', 'true');
-            document.body.classList.remove('lock');
-            if ('speechSynthesis' in window) speechSynthesis.cancel();
-            const recordedThanks = document.querySelector('#thankYouAudio');
-            if (recordedThanks) { recordedThanks.pause(); recordedThanks.currentTime = 0; }
-            setMusicVolume(100);
-            if (playing) setMusicVolume(100);
-            setTimeout(() => secretInvite.classList.add('show'), 650);
-        }
-        document.querySelector('#surpriseClose').addEventListener('click', closeSurprise);
-        document.addEventListener('keydown', event => { if (event.key === 'Escape' && surprise.classList.contains('open')) closeSurprise(); });
-
-
 const groomVoice = document.querySelector('#groomVoice');
         const groomVoiceButton = document.querySelector('#groomVoiceButton');
         const groomVoicePlayer = document.querySelector('#groomVoicePlayer');
@@ -250,6 +88,7 @@ const groomVoice = document.querySelector('#groomVoice');
             if (!Number.isFinite(seconds)) return '00:00';
             return `${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
         }
+        if (groomVoice && groomVoiceButton && groomVoicePlayer && groomVoiceTime) {
         groomVoiceButton.addEventListener('click', () => {
             if (groomVoice.paused) {
                 if ('speechSynthesis' in window) speechSynthesis.cancel();
@@ -262,32 +101,7 @@ const groomVoice = document.querySelector('#groomVoice');
         groomVoice.addEventListener('pause', () => { groomVoicePlayer.classList.remove('playing'); groomVoiceButton.textContent = '▶'; });
         groomVoice.addEventListener('timeupdate', () => groomVoiceTime.textContent = `${formatAudioTime(groomVoice.currentTime)} / ${formatAudioTime(groomVoice.duration)}`);
         groomVoice.addEventListener('ended', () => { setMusicVolume(100); groomVoice.currentTime = 0; });
-
-        const albumItems = [...document.querySelectorAll('.album-item')].sort((a, b) =>
-            Number(a.dataset.swiperSlideIndex) - Number(b.dataset.swiperSlideIndex));
-        const lightbox = document.querySelector('#lightbox');
-        const lightboxImage = document.querySelector('#lightboxImage');
-        const lightboxCount = document.querySelector('#lightboxCount');
-        let currentPhoto = 0;
-        function showPhoto(index) {
-            currentPhoto = (index + albumItems.length) % albumItems.length;
-            lightboxImage.src = albumItems[currentPhoto].dataset.full;
-            lightboxImage.alt = albumItems[currentPhoto].querySelector('img').alt;
-            lightboxCount.textContent = `${String(currentPhoto + 1).padStart(2, '0')} / ${String(albumItems.length).padStart(2, '0')}`;
         }
-        function openLightbox(index) { showPhoto(index); lightbox.classList.add('open'); document.body.classList.add('lock'); }
-        function closeLightbox() { lightbox.classList.remove('open'); document.body.classList.remove('lock'); }
-        albumItems.forEach((item, index) => item.addEventListener('click', () => openLightbox(index)));
-        document.querySelector('.lightbox-close').addEventListener('click', closeLightbox);
-        document.querySelector('.lightbox-prev').addEventListener('click', () => showPhoto(currentPhoto - 1));
-        document.querySelector('.lightbox-next').addEventListener('click', () => showPhoto(currentPhoto + 1));
-        lightbox.addEventListener('click', event => { if (event.target === lightbox) closeLightbox(); });
-        document.addEventListener('keydown', event => {
-            if (!lightbox.classList.contains('open')) return;
-            if (event.key === 'Escape') closeLightbox();
-            if (event.key === 'ArrowLeft') showPhoto(currentPhoto - 1);
-            if (event.key === 'ArrowRight') showPhoto(currentPhoto + 1);
-        });
 
 const scratchCard = document.querySelector('#scratchCard');
 const scratchCanvas = document.querySelector('#scratchCanvas');

@@ -1,4 +1,9 @@
-data/
+/data/*
+!/data/.htaccess
 node_modules/
 .preview-browser/
 cover-preview*.png
+dist/
+.vercel/
+.env*
+!.env.example

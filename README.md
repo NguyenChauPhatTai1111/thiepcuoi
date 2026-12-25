@@ -1,18 +1,36 @@
 # Thiệp cưới Phát Tài & Mỹ Nhàn
 
-Mở `index.html` hoặc đăng thư mục thiệp lên hosting tĩnh.
+Với Laragon/Apache và PHP, có thể mở ngay đường dẫn thư mục thiệp (ví dụ `/thiepcuoichinh/`): `.htaccess` chuyển GET/POST `api/wishes` sang `api/wishes.php`. Nếu máy chủ tắt rewrite, giao diện tự dùng `api/wishes.php` sau phản hồi 404. Với Node.js, chạy `npm ci` rồi `npm start`, mở http://localhost:3000. Khi triển khai lên Vercel, làm theo [DEPLOY_VERCEL.md](DEPLOY_VERCEL.md).
 
-Lời chúc được lưu bằng localStorage, hiện ngay dưới biểu mẫu và còn sau khi tải lại trang. Dữ liệu chỉ có trên cùng trình duyệt và địa chỉ trang, không đồng bộ giữa thiết bị.
+Lời xác nhận và lời chúc được lưu vào JSON dùng chung qua `POST /api/wishes`; `GET /api/wishes` chỉ trả tên, nội dung lời chúc, mã và thời gian gửi. Máy cục bộ lưu `data/responses.json`; Vercel lưu `wedding/responses.json` trong Private Vercel Blob, không ghi vào ổ đĩa tạm. Số điện thoại và thông tin tham dự không được trả ra giao diện công khai. Ghi có điều kiện ETag tránh mất lời chúc khi nhiều khách gửi cùng lúc; mã lần gửi giúp gửi lại do lỗi mạng không tạo bản trùng.
 
-Album dùng Swiper 12.2.0 (MIT), lưu trực tiếp tại `assets/swiper-bundle.min.js` và `.css`. Tài liệu: https://swiperjs.com/swiper-api. Album tự chuyển khi hiển thị, có nút dừng và hỗ trợ vuốt. Font dùng Playfair Display và DM Sans từ Google Fonts.
+Danh sách bên phải tự cuộn lên với tốc độ 18 px/giây khi đủ dài, lặp liên tục và có nút dừng. Dừng khi rê chuột, chọn bằng bàn phím, chạm để đọc, mở ảnh, rời vùng hiển thị hoặc chuyển tab; hỗ trợ giảm chuyển động và cuộn thủ công. Mỗi 45 giây đọc lại JSON khi khách đang xem mục này. Giao diện nằm trong `assets/guestbook.css`, logic trong `assets/shared-guestbook.js`. Trang thật khởi đầu rỗng; ảnh chụp kiểm tra chỉ dùng dữ liệu thử trong thư mục tạm.
+
+Album có 18 ảnh xếp cao thấp và trôi ngang liên tục bằng Web Animations API trong `assets/photo-experience.js`. Có nút dừng/phát, kéo bằng chuột hoặc ngón tay, nút chuyển và phím mũi tên. Album dừng khi ngoài màn hình, mở ảnh, chuyển tab hoặc bật giảm chuyển động. Font dùng Old Standard TT, Playfair Display và DM Sans từ Google Fonts.
 
 Lịch trình tiệc trong `index.html` là lịch dự kiến, có thể chỉnh lại giờ và nội dung.
 
-`server.mjs` là máy chủ cũ, không cần cho sổ lời chúc localStorage; có thể dùng `npm start` để xem trang tại http://localhost:3000.
+`server.mjs` dùng chung logic API với Vercel Function `api/wishes.js`. Apache dùng `api/wishes.php` với cùng cấu trúc JSON, khóa file khi ghi, thay file nguyên tử và chống gửi trùng. Nên dùng một backend cho cùng file dữ liệu. Thư mục `data` được chặn truy cập qua HTTP; xem `data/responses.json` bằng trình soạn thảo tại máy chủ. `.vercelignore` loại PHP adapter khỏi bản triển khai Vercel. `npm run build` chỉ xuất `index.html` và `assets` vào `dist`; dữ liệu khách, file môi trường và mã máy chủ không nằm trong thư mục tĩnh.
 
-Giao diện mới tham khảo https://ourday.asia/huy-yen/website?v=10-1fqhr9v: nền kem ngà `#fffaf3`, champagne sáng `#f6eee2`, nhấn nâu vàng `#916e49`. Phần mở đầu và âm nhạc được giữ nguyên. CSS giao diện nằm trong `assets/editorial.css`.
+Các nút biểu tượng dùng SVG nét mảnh trong `assets/ui-icons.js`, vùng chạm tối thiểu 44 px và khoảng cách mép an toàn trên iPhone/Android trong `assets/mobile-controls.css`. Bật/tắt nhạc chỉ đổi biểu tượng, giữ file nhạc sẵn có.
 
-Ảnh được chọn từ `C:\Users\nguye\Downloads\ilou 11-12`, lưu bản tối ưu trong `assets/photos` (14 ảnh, tổng khoảng 2,6 MB). `scripts/prepare-wedding-photos.ps1` ghi rõ ảnh gốc tương ứng, sửa chiều theo EXIF và xuất JPEG cho web. Album gồm 12 ảnh đôi; chân dung riêng dùng `groom.jpg` và `bride.jpg`.
+Mũi tên trong các liên kết và nút “Xem 5 ảnh” cũng dùng SVG, tránh iPhone hiển thị thành emoji màu. `assets/section-backdrops.css` đặt ảnh cưới sẵn có của hai bạn làm nền mờ sau sáu section, có lớp chuyển mờ và không nhận thao tác chạm; nội dung, nút và việc cuộn vẫn hoạt động bình thường.
+
+Giao diện đối chiếu từng phần với https://ourday.asia/huy-yen/website?v=10-1fqhr9v: nền giấy `#f5f4ef`, nền phụ `#e9e8e2`, chữ `#242522`, font Old Standard TT và Playfair Display. Lớp bố cục trong `assets/reference-layout.css`, ảnh và màn hình tải trong `assets/photo-experience.css`, màn hình mở thiệp tối giản trong `assets/welcome.css`. Thứ tự: ảnh bìa, lời mời, giới thiệu, hành trình tình yêu, ngày cưới, hoạt động, đếm ngược, địa điểm, album, trang phục, hỏi đáp, lời chúc và lời cảm ơn. Nhạc hiện có được giữ lại. Màn hình mở dùng ảnh hoàng hôn bo vòm trên nền kem và nút xanh xám, chuyển vào thiệp bằng hiệu ứng mờ.
+
+Hành trình tình yêu đang dùng nội dung khái quát, chưa có ngày thực tế ngoài ngày cưới. Các hoạt động và màu trang phục là gợi ý; sửa trực tiếp các mục `#story`, `#activities`, `#dresscode` trong `index.html` khi có thông tin chính thức. Ngày cưới và địa điểm kế thừa thiệp cũ.
+
+Ảnh được chọn từ `C:\Users\nguye\Downloads\ilou 11-12`, lưu bản tối ưu trong `assets/photos`. `scripts/prepare-wedding-photos.ps1` tạo 14 ảnh ban đầu; `scripts/prepare-story-photos.ps1` thêm 30 ảnh cùng 30 ảnh nhỏ, tự sửa chiều EXIF. `assets/photos/story/manifest.json` ghi lại ảnh gốc của từng vị trí.
+
+Mục `#families` giới thiệu riêng Nguyễn Châu Phát Tài và Đặng Mỹ Nhàn, sau phần “Chúng mình”. Ảnh chân dung riêng lấy từ `DSC_0207.JPG` (chú rể) và `DSC_9871.JPG` (cô dâu nhìn vào máy ảnh) trong thư mục ảnh gốc, dùng bản tối ưu `groom.jpg` và `bride-front.jpg`. `scripts/prepare-bride-portrait.ps1 -Photo DSC_9871.JPG` tạo lại ảnh cô dâu, giữ ảnh nghiêng cũ ở `bride.jpg`. Thông tin phụ mẫu nằm trực tiếp trong `index.html`; dùng danh xưng “Cố thân phụ” và “Cố thân mẫu” để tưởng nhớ phụ mẫu đã mất. Bố cục ở `assets/family-introduction.css`, hai cột trên máy tính và lần lượt từng người trên điện thoại. Cả hai ảnh đều có thể bấm để xem lớn.
+
+`assets/finishing-touches.css` bổ sung nền biển hoàng hôn cho màn hình mở thiệp, khung giấy ấm và dải ba ảnh nhỏ của hai bạn. Các liên kết như “Chỉ đường” dùng gạch chân và màu dịu thay cho nền đặc khi hover; hiệu ứng rê chuột chỉ bật trên thiết bị có chuột, có trạng thái nhấn và focus riêng, tôn trọng giảm chuyển động.
+
+Mỗi mốc trong “Những mốc đáng nhớ” có đúng 5 ảnh. Để thay, ghi đè `assets/photos/story/01/01.jpg` đến `01/05.jpg` cho mốc đầu; các thư mục `02` đến `06` tương ứng năm mốc còn lại. Thay cả ảnh nhỏ có cùng tên trong thư mục `thumbs` của mốc đó. Ảnh đang dùng là ảnh cưới minh họa, có thể thay bằng kỷ niệm thật. Không chạy lại script chuẩn bị nếu đã thay ảnh thủ công vì script sẽ xuất lại ảnh ban đầu.
+
+Các mốc chỉ hiển thị nút “Xem 5 ảnh”; khi bấm mới mở ảnh và dải ảnh nhỏ trong trình xem. Bên trái tiêu đề có ảnh nhẫn trang trí, bố cục trong `assets/story-layout.css`. Ảnh `assets/photos/wedding-rings-detail.jpg` của [Alexis Antoine trên Unsplash](https://unsplash.com/photos/two-wedding-rings-sitting-on-top-of-a-white-cloth-r7JZGKGhrf0), dùng theo [Unsplash License](https://unsplash.com/license), là ảnh minh họa. Ảnh đã được lưu tại dự án, trang không phụ thuộc việc tải ảnh từ website ngoài.
+
+Ảnh bìa dùng `assets/photos/sunset.jpg`. Bấm ảnh ở màn hình mở, ảnh bìa, giới thiệu, hoạt động, địa điểm, từng mốc, album hoặc chân trang đều mở cùng trình xem nền tối: hiển thị trọn ảnh, chú thích, số ảnh, nút trước/sau và dải ảnh nhỏ. Hỗ trợ Escape, phím mũi tên, vuốt ảnh trên điện thoại và quay lại đúng nơi vừa xem.
 
 `assets/section-reveal.js` bắt đầu hiện mỗi section ngay khi cuộn tới: nội dung chuyển từ mờ sang rõ trong 2 giây, không có thời gian chờ và không trượt lên. Mục đã hiện sẽ tiếp tục hiển thị. Người dùng bật giảm chuyển động có thể xem nội dung ngay. Trang không tự cuộn.
 

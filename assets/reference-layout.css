@@ -1,0 +1,163 @@
+/* Layout matched to the supplied Forever reference, with the couple's own content. */
+body { background:#f5f4ef; }
+main, body > footer, body > dialog { --ink:#242522; --paper:#f5f4ef; --cream:#f5f4ef; --line:#d8d7d0; --gold:#85857d; --font-display:'Old Standard TT',Georgia,serif; color:var(--ink); }
+main { background:var(--paper); font-family:'Old Standard TT',Georgia,serif; font-size:14px; line-height:1.65; overflow-x:clip; }
+main > section[hidden] { display:none !important; }
+main h2 { font:400 clamp(42px,6vw,84px)/1.04 var(--font-display); letter-spacing:-.065em; margin:24px 0; }
+main h2 em { font-family:'Playfair Display',Georgia,serif; color:#88877f; font-weight:400; }
+main .eyebrow { color:#77776f; font:400 9px/1.7 var(--font-display); letter-spacing:.16em; }
+main .section { padding:125px 12%; }
+main .text-link { display:inline-block; font-size:11px; color:inherit; text-decoration:none; border-bottom:1px solid #aaa99f; padding:9px 0; margin-top:16px; }
+main .hero { height:min(790px,100svh); min-height:580px; }
+main .hero-bg { background:linear-gradient(180deg,#0f121659,transparent 35%,#0f121610 60%,#0f12166b),url('photos/hero.jpg') center 41%/cover; }
+main .hero-content { left:10%; bottom:21%; top:auto; width:85%; }
+main .hero h1 { font:400 clamp(70px,10.7vw,155px)/1.04 var(--font-display); letter-spacing:-.085em; margin:0; }
+main .hero h1 em { font-family:'Playfair Display',Georgia,serif; }
+main .hero-content .eyebrow { font:400 12px/1.7 var(--font-display); color:white; margin:0 0 12px; }
+main .hero-top { top:30px; font-size:9px; }
+main .hero-sub { position:absolute; left:5.5%; bottom:30px; margin:0; color:white; font:400 9px/1.8 var(--font-display); letter-spacing:.16em; }
+main .hero-location, main .scroll { bottom:30px; font:400 9px/1.8 var(--font-display); letter-spacing:.12em; }
+main .scroll { text-decoration:none; }
+main .intro { max-width:800px; padding:130px 20px 138px; }
+main .intro h2 { font:400 clamp(24px,3.2vw,38px)/1.5 'Playfair Display',Georgia,serif; letter-spacing:-.03em; margin:28px 0; }
+main .intro p:last-of-type { color:#6e6f68; font-size:14px; max-width:600px; }
+.invitation-signature { display:block; margin-top:26px; font-size:18px; font-style:italic; color:#79796f; }
+main .names { display:grid; grid-template-columns:1.05fr .95fr; gap:0; padding:0; min-height:670px; background:#eae9e3; }
+main .couple-main-photo { display:block; width:100%; height:100%; min-height:560px; max-height:760px; object-fit:cover; object-position:center 36%; }
+main .couple-heading { padding:80px clamp(45px,7vw,110px); margin:0; text-align:left; }
+main .couple-heading h2 { font-size:clamp(42px,5.4vw,76px); margin:30px 0; }
+main .couple-heading > p:last-of-type { font:400 14px/1.9 var(--font-display); color:#6e6f68; max-width:420px; }
+main .names > .person, main .names > .amp { display:none; }
+main .love-story { display:grid; grid-template-columns:1fr 1fr; gap:9%; padding-block:150px 160px; }
+.story-list { list-style:none; padding:30px 0 0; margin:0; }
+.story-list li { display:grid; grid-template-columns:74px 1fr 20px; gap:18px; padding:25px 0 28px; border-top:1px solid var(--line); }
+.story-list li > span, .story-list time, .story-list i { font-size:10px; color:#85857d; font-style:normal; }
+.story-list i { text-align:right; }
+.story-list h3 { font:400 17px/1.4 var(--font-display); letter-spacing:-.02em; margin:0 0 8px; }
+.story-list p { color:#75766f; font-size:12px; line-height:1.8; margin:0; }
+main .event { background:#e9e8e2; }
+.event-overview { display:grid; grid-template-columns:.8fr 1.2fr; align-items:center; gap:9%; }
+.event-overview h2 { font-size:clamp(44px,5.5vw,78px); }
+.event-overview > div > p { color:#6e6f68; }
+.date-stamp > div { display:flex; align-items:center; gap:26px; }
+.date-stamp strong { font:400 clamp(100px,14vw,195px)/1 var(--font-display); letter-spacing:-.08em; }
+.date-stamp span { font-size:10px; letter-spacing:.16em; line-height:2; }
+.date-stamp b { font-size:27px; font-weight:400; letter-spacing:-.04em; }
+.event-meta { display:grid; grid-template-columns:1fr 1.3fr; gap:20px; border-top:1px solid #24252233; margin-top:30px; padding-top:12px; }
+.event-meta p { font-size:12px; }
+.event-meta span { font-size:8px; color:#77776f; letter-spacing:.16em; }
+main .event > .title { display:flex; justify-content:space-between; border-bottom:1px solid #2425223d; margin:80px 0 0; padding:0 0 14px; max-width:none; }
+main .event > .title h2, main .event > .title .eyebrow { font:400 9px/1.7 var(--font-display); letter-spacing:.16em; margin:0; color:#77776f; }
+main .eventgrid { border:0; max-width:none; gap:50px; }
+main .eventgrid .card { padding:25px 0 8px; border:0; text-align:left; }
+main .eventgrid .card + .card { border-left:0; }
+main .card .date { display:none; }
+main .card h3 { color:#242522; font:400 26px/1.3 'Playfair Display',Georgia,serif; margin:20px 0 12px; }
+main .card p { font-size:12px; color:#76766f; }
+main .outline { color:#242522; font-size:10px; border-color:#aaa99f; }
+main .activities { display:grid; grid-template-columns:.72fr 1.28fr; gap:9%; }
+main .activities h2 { font-size:clamp(42px,5.6vw,72px); }
+.activity-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:26px 14px; }
+.activity-grid article img { display:block; width:100%; aspect-ratio:4/5; object-fit:cover; }
+.activity-grid article:nth-child(even) { margin-top:36px; }
+.activity-grid article > div { display:flex; align-items:baseline; gap:12px; margin-top:12px; }
+.activity-grid span { color:#85857d; font-size:9px; }
+.activity-grid h3 { font:400 15px/1.5 var(--font-display); margin:0; }
+main .countdown { display:grid; grid-template-columns:.9fr 1.1fr; gap:8%; align-items:center; text-align:left; background:#e9e8e2; }
+.countdown-copy > p:last-child { color:#6e6f68; max-width:400px; }
+main .countgrid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); border-block:1px solid #24252238; gap:0; }
+main .count { min-width:0; padding:24px 8px; border:0; position:relative; }
+main .count + .count::before { content:''; position:absolute; left:0; top:24px; bottom:24px; width:1px; background:#24252229; }
+main .count strong { font:400 clamp(34px,4.3vw,64px)/1 var(--font-display); letter-spacing:-.07em; color:#242522; }
+main .count span { font:400 9px/1.7 var(--font-display); color:#77776f; margin-top:10px; }
+main .countdown .reveal > .eyebrow { display:none; }
+main .venue { display:grid; grid-template-columns:1.05fr .95fr; gap:9%; align-items:center; }
+.venue > img { width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; }
+main .venue h2 { font-size:clamp(42px,4.4vw,65px); }
+.venue p { color:#6e6f68; line-height:1.9; }
+main .album { background:#e9e8e2; padding:125px 0 100px; }
+main .album-head { text-align:left; padding:0 8%; margin-bottom:45px; }
+main #albumSlider .album-item { height:clamp(350px,41vw,580px); }
+main .album-controls button, main .album-autoplay { color:#56574f; border-color:#c9c8c0; }
+main .album-position, main .album-head > p:last-child { color:#77776f; font-size:11px; }
+main .dresscode { display:grid; grid-template-columns:1fr 1fr; gap:12%; align-items:center; }
+.dresscode > div > p:last-child { max-width:420px; color:#6e6f68; }
+.dresscode-palette { border:1px solid #d8d7d0; padding:40px; }
+.swatches { display:flex; gap:14px; padding:18px 0; }
+.swatches i { width:48px; height:48px; border-radius:50%; background:var(--swatch); border:1px solid #24252212; }
+.dresscode-palette > p:last-child { font-size:12px; }
+main .guest-notes { background:#eae9e3; grid-template-columns:1fr 1fr; }
+main .guest-faq { width:100%; }
+main .guest-faq summary { font:400 15px/1.6 var(--font-display); padding-right:26px; }
+main .guest-faq details { border-color:#d0cfc7; }
+main .guest-faq p { color:#6e6f68; font-size:13px; }
+main .rsvp { display:grid; grid-template-columns:.85fr 1.15fr; column-gap:12%; text-align:left; background:#f5f4ef; }
+main .rsvp > h2 { grid-column:1; grid-row:2; align-self:start; font-size:clamp(42px,4.8vw,68px); }
+main .rsvp > .eyebrow { grid-column:1; grid-row:1; }
+main .rsvp > p.reveal:not(.eyebrow) { grid-column:1; grid-row:3; color:#6e6f68; }
+main .rsvp > form { grid-column:2; grid-row:1 / 5; width:100%; max-width:none; margin:0; align-self:start; }
+main .rsvp .field { font:400 14px/1.6 var(--font-display); color:#242522; background:transparent; border:0; border-bottom:1px solid #c6c5bd; border-radius:0; }
+main .rsvp .submit { background:#282925; color:#f4f2eb; border:0; border-radius:0; font:400 12px/1.7 var(--font-display); letter-spacing:.05em; }
+main .rsvp > .guestbook, main .rsvp > .wish-status { grid-column:2; width:100%; margin-top:30px; max-width:none; }
+main .wish-list li { background:transparent; border-color:#d8d7d0; }
+body > footer { background:linear-gradient(#282925b8,#282925d9),url('photos/forever.jpg') center 35%/cover; color:#f4f2eb; padding:85px 8% 40px; text-align:left; }
+body > footer .footnames { font:400 clamp(40px,6vw,78px)/1.2 'Old Standard TT',Georgia,serif; margin:25px 0 65px; }
+body > footer p { color:#c6c4bc; font-size:10px; letter-spacing:.12em; }
+body > footer > p:last-child { padding-top:22px; border-top:1px solid #ffffff40; }
+body > .music { background:#858f7c; color:white; border-color:#faf8ee; }
+@media(max-width:900px) {
+    main .section { padding:95px 8%; }
+    main .activities { grid-template-columns:1fr; gap:32px; }
+    .activity-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
+    main .names { padding:0; }
+    main .couple-heading { padding:65px 9%; }
+    main .album { padding-inline:0; }
+}
+@media(max-width:700px) {
+    main h2 { font-size:clamp(42px,10.5vw,64px); }
+    main .section { padding:88px 8%; }
+    main .hero { height:100svh; min-height:580px; }
+    main .hero-bg { background-image:linear-gradient(180deg,#0f121659,transparent 35%,#0f121610 60%,#0f12166b),url('photos/together.jpg'); background-position:center; }
+    main .hero-content { left:7%; bottom:22%; top:auto; width:86%; }
+    main .hero h1 { font-size:clamp(57px,14vw,100px); line-height:1.04; }
+    main .hero-top { inset:24px 6% auto; font-size:8px; }
+    main .hero-top > span:last-child { display:none; }
+    main .hero-content .eyebrow { font-size:10px; }
+    main .hero-sub { left:6%; bottom:95px; font-size:8px; }
+    main .scroll { left:auto; right:6%; transform:none; bottom:95px; font-size:8px; white-space:normal; width:110px; text-align:right; }
+    main .intro { padding:95px 8%; }
+    main .intro h2 { font-size:28px; }
+    main .names { display:flex; flex-direction:column; padding:0; }
+    main .couple-main-photo { width:100%; height:112vw; min-height:390px; max-height:600px; }
+    main .couple-heading { padding:70px 9% 85px; }
+    main .couple-heading h2 { font-size:clamp(44px,11vw,64px); }
+    main .love-story { grid-template-columns:1fr; gap:12px; padding:100px 8%; }
+    .story-list { padding-top:10px; }
+    .story-list li { grid-template-columns:65px 1fr 14px; gap:11px; }
+    .event-overview { grid-template-columns:1fr; gap:45px; }
+    .date-stamp strong { font-size:150px; }
+    .event-overview h2 { font-size:clamp(42px,11vw,60px); }
+    .event-meta { grid-template-columns:1fr; gap:0; }
+    main .event > .title { margin-top:62px; }
+    main .eventgrid { grid-template-columns:1fr 1fr; gap:22px; }
+    main .eventgrid .card { padding:22px 0 8px; }
+    main .card h3 { font-size:22px; }
+    main .card p { font-size:11px; }
+    main .activities { gap:32px; }
+    main .activities h2 { font-size:44px; }
+    .activity-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    main .countdown { grid-template-columns:1fr; gap:32px; padding:68px 7% 76px; }
+    main .count strong { font-size:clamp(28px,8vw,40px); }
+    main .venue { grid-template-columns:1fr; gap:36px; }
+    .venue > img { aspect-ratio:4/5; max-height:520px; }
+    main .album { padding:95px 0; }
+    main .album-head { padding-inline:8%; }
+    main #albumSlider .album-item { height:440px; }
+    main .dresscode, main .guest-notes { grid-template-columns:1fr; gap:34px; }
+    .dresscode-palette { padding:28px; }
+    main .rsvp { display:block; }
+    main .rsvp > form { margin-top:36px; }
+    main .rsvp > .guestbook { margin-top:60px; }
+    main .rsvp > h2 { font-size:44px; }
+    body > footer { padding:65px 7% 25px; }
+}

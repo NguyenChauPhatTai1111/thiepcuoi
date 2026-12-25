@@ -1,0 +1,49 @@
+/* A little album dedicated to the bride, with warm paper and handwritten notes. */
+main .bride-spotlight {
+    position:relative; isolation:isolate; padding-block:90px 100px;
+    background:radial-gradient(ellipse at 12% 18%,#ead9cd66,transparent 44%),radial-gradient(ellipse at 90% 76%,#e9d1cd55,transparent 45%),#f8f3ec;
+}
+.bride-gallery-heading { max-width:620px; margin:0 auto 45px; text-align:center; }
+.bride-keepsake { display:block; width:38px; margin:0 auto 18px; color:#b88d7d; transform:rotate(-10deg); }
+.bride-keepsake svg { display:block; width:100%; height:auto; }
+main .bride-gallery-heading .eyebrow { color:#9b7c6b; font-size:10px; letter-spacing:.16em; }
+main .bride-gallery-heading h2 { margin:20px 0 17px; font-size:clamp(40px,5.2vw,70px); line-height:1.1; letter-spacing:-.045em; }
+main .bride-gallery-heading h2 em { color:#aa796c; }
+main .bride-love-note { margin:0; color:#8c8074; font:400 18px/1.8 'Old Standard TT',Georgia,serif; }
+.bride-signature { display:block; margin-top:20px; color:#a77f71; font:italic 23px/1.5 'Old Standard TT',Georgia,serif; }
+.bride-photo-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); grid-auto-rows:210px; gap:18px; max-width:1100px; margin:auto; align-items:stretch; }
+.bride-photo-card { position:relative; display:block; min-width:0; width:100%; height:100%; padding:7px 7px 24px; border:0; border-radius:2px; background:#fffdf8; box-shadow:0 5px 18px #6a49300d; color:#8b7667; cursor:zoom-in; transition:transform .3s ease,box-shadow .3s ease; }
+.bride-photo-card[hidden] { display:none; }
+.bride-photo-card:first-child { grid-column:span 2; grid-row:span 2; }
+.bride-photo-card img { display:block; width:100%; height:100%; object-fit:cover; object-position:50% 42%; border-radius:1px; transition:filter .3s ease; }
+.bride-photo-card:first-child img { object-position:54% 50%; }
+.bride-photo-card::after { content:attr(data-note); position:absolute; bottom:5px; left:7px; right:7px; text-align:center; font:italic 11px/1.2 'Old Standard TT',Georgia,serif; letter-spacing:.025em; }
+.bride-photo-card:first-child::before { content:''; position:absolute; z-index:1; top:-8px; left:calc(50% - 35px); width:70px; height:20px; background:#e4ccb6aa; transform:rotate(-5deg); pointer-events:none; }
+.bride-gallery-actions { margin:32px auto 0; display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:10px 28px; text-align:center; }
+main .bride-gallery-actions .text-link { display:inline-flex; align-items:center; gap:12px; width:auto; min-height:44px; margin:0; padding:8px 0; border:0; border-bottom:1px solid #bca99b; background:transparent; color:#6f5e50; font:400 18px/1.4 'Old Standard TT',Georgia,serif; }
+.bride-expand { min-height:44px; padding:8px 3px; border:0; background:transparent; color:#9b7c6b; font:400 12px/1.5 'DM Sans',Arial,sans-serif; cursor:pointer; text-decoration:underline; text-underline-offset:5px; }
+main .bride-gallery-actions p { flex-basis:100%; margin:8px 0 0; color:#9b8c80; font:italic 14px/1.6 'Old Standard TT',Georgia,serif; }
+.bride-spotlight button:focus-visible { outline:2px solid #a77f71; outline-offset:5px; }
+@media(hover:hover) and (pointer:fine) {
+    .bride-photo-card:hover { transform:translateY(-5px) rotate(-1deg); box-shadow:0 12px 25px #6a49301a; z-index:1; }
+    .bride-photo-card:nth-child(even):hover { transform:translateY(-5px) rotate(1deg); }
+    .bride-expand:hover { color:#654b3e; }
+}
+@media(max-width:900px) {
+    .bride-photo-grid { grid-auto-rows:175px; gap:12px; }
+}
+@media(max-width:600px) {
+    main .bride-spotlight { padding:70px 6% 75px; }
+    .bride-gallery-heading { margin-bottom:35px; }
+    main .bride-gallery-heading h2 { font-size:clamp(39px,10.8vw,58px); }
+    main .bride-love-note { font-size:17px; }
+    .bride-photo-grid { grid-template-columns:repeat(2,minmax(0,1fr)); grid-auto-rows:clamp(170px,52vw,225px); gap:13px; }
+    .bride-photo-card { padding:5px 5px 23px; }
+    .bride-photo-card:first-child { grid-row:span 2; }
+    .bride-photo-card:first-child img { object-position:55% 50%; }
+    .bride-gallery-actions { gap:8px 22px; margin-top:25px; }
+}
+@media(prefers-reduced-motion:reduce) {
+    .bride-photo-card,.bride-photo-card img { transition:none; }
+    .bride-photo-card:hover,.bride-photo-card:nth-child(even):hover { transform:none; }
+}
