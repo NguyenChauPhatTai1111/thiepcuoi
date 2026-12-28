@@ -29,13 +29,16 @@
     <link rel="stylesheet" href="assets/reference-layout.css?v=20261225-2">
     <link rel="stylesheet" href="assets/photo-experience.css?v=20261225-3">
     <link rel="stylesheet" href="assets/welcome.css?v=20261225-4">
-    <link rel="stylesheet" href="assets/guestbook.css?v=20261225-5">
+    <link rel="stylesheet" href="assets/guestbook.css?v=20261228-1">
     <link rel="stylesheet" href="assets/mobile-controls.css?v=20261225-10">
     <link rel="stylesheet" href="assets/story-layout.css?v=20261225-9">
     <link rel="stylesheet" href="assets/section-backdrops.css?v=20261225-10">
     <link rel="stylesheet" href="assets/family-introduction.css?v=20261225-11">
     <link rel="stylesheet" href="assets/finishing-touches.css?v=20261225-13">
     <link rel="stylesheet" href="assets/bride-gallery.css?v=20261225-1">
+    <link rel="stylesheet" href="assets/wedding-calendar.css?v=20261228-1">
+    <link rel="stylesheet" href="assets/cinematic-invitation.css?v=20261228-2">
+    <link rel="stylesheet" href="assets/music-control.css?v=20261228-1">
     <link href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap"
         rel="stylesheet">
 </head>
@@ -138,6 +141,25 @@
                 <p>Từ những ngày bình dị có nhau, chúng mình đã tìm được người muốn cùng đi hết chặng đường. Mời bạn đến
                     chung vui và chứng kiến khoảnh khắc hai đứa về chung một nhà.</p>
                 <a class="text-link" href="#story">Xem câu chuyện của chúng mình ↗</a>
+            </div>
+        </section>
+
+        <section class="section couple-scene" id="our-moment" aria-labelledby="coupleSceneTitle">
+            <div class="couple-scene-copy">
+                <p class="eyebrow">Just the two of us</p>
+                <h2 id="coupleSceneTitle">Một đời bên nhau,<br><em>bắt đầu từ hôm nay.</em></h2>
+                <p>Giữa bao người, mình tìm thấy nhau.<br>Giữa bao ngày, mình chọn ngày chung đôi.</p>
+                <span class="couple-scene-signature">Phát Tài <i>&</i> Mỹ Nhàn</span>
+                <a class="text-link" href="#rsvp">Hẹn bạn trong ngày vui ↗</a>
+            </div>
+            <div class="couple-scene-art">
+                <span class="couple-scene-orbit" aria-hidden="true"></span>
+                <div class="couple-scene-backdrop" aria-hidden="true"></div>
+                <span class="couple-scene-word" aria-hidden="true">forever.</span>
+                <button class="couple-cutout-button" type="button" data-photo="assets/photos/together.jpg" data-caption="Phát Tài và Mỹ Nhàn · Một đời bên nhau" aria-label="Xem ảnh Phát Tài và Mỹ Nhàn">
+                    <img src="assets/photos/couple-cutout.png" class="couple-cutout" alt="Phát Tài và Mỹ Nhàn bên nhau, ảnh tách nền" loading="lazy" decoding="async" width="1023" height="1538">
+                </button>
+                <span class="couple-scene-date">13 · 03 · 2027</span>
             </div>
         </section>
 
@@ -297,7 +319,7 @@
                     <p>Cùng nhau hôm nay, cùng nhau những ngày mai.</p>
                     <div class="event-meta">
                         <p><span>GIỜ ĐÓN KHÁCH</span><br>17:30 · 13.03.2027</p>
-                        <p><span>ĐỊA ĐIỂM</span><br>White Palace Phạm Văn Đồng</p>
+                        <p><span>ĐỊA ĐIỂM</span><br>The Adora Grandview · Ngô Gia Tự</p>
                     </div>
                 </div>
             </div>
@@ -315,8 +337,8 @@
                 <article class="card"><span class="date">13</span>
                     <p class="eyebrow">Thứ Bảy · 18:00</p>
                     <h3>Tiệc chung vui</h3>
-                    <p>White Palace Phạm Văn Đồng<br>108 Phạm Văn Đồng, TP. Hồ Chí Minh</p><a class="outline"
-                        href="https://maps.google.com/?q=White+Palace+Pham+Van+Dong" target="_blank">Chỉ đường ↗</a>
+                    <p>The Adora Grandview · Ngô Gia Tự<br>421 Ngô Gia Tự, Phường An Đông, TP. Hồ Chí Minh</p><a class="outline"
+                        href="https://maps.app.goo.gl/koJ1szEudwkDDtRN7" target="_blank" rel="noopener noreferrer">Chỉ đường ↗</a>
                 </article>
             </div>
         </section>
@@ -383,22 +405,48 @@
                 </li>
             </ol>
         </section>
-        <section class="section countdown section-photo" data-wedding-date="2027-03-13T16:30:00+07:00">
+        <section class="section countdown section-photo" data-wedding-date="2027-03-13T17:30:00+07:00" aria-labelledby="weddingCountdownTitle">
             <div class="countdown-copy">
                 <p class="eyebrow">Đếm ngược ngày cưới</p>
-                <h2>Ngày mình<br><em>về chung nhà.</em></h2>
+                <h2 id="weddingCountdownTitle">Ngày mình<br><em>về chung nhà.</em></h2>
                 <p>Thứ Bảy, 13/03/2027 · 06/02/2027 âm lịch</p>
                 <p>Mong đến ngày được đón bạn và cùng chia sẻ niềm vui này.</p>
             </div>
-            <div class="reveal">
-                <p class="eyebrow">Counting down to forever</p>
-                <div class="countgrid">
+            <article class="wedding-details reveal" aria-labelledby="weddingDetailsTitle">
+                <p class="wedding-card-kicker">Hẹn bạn trong ngày vui</p>
+                <h3 id="weddingDetailsTitle">Thông tin tiệc cưới</h3>
+                <p class="wedding-card-intro">Tiệc cưới sẽ diễn ra vào</p>
+                <time class="wedding-card-date" datetime="2027-03-13T17:30:00+07:00"><strong>13</strong><span>Thứ Bảy<em>Tháng 03 · 2027</em></span></time>
+                <p class="wedding-lunar">Nhằm ngày 06 tháng 02 năm Đinh Mùi</p>
+                <div class="wedding-card-times">
+                    <p>Đón khách<strong>17:30</strong></p>
+                    <p>Khai tiệc<strong>18:00</strong></p>
+                </div>
+                <p class="wedding-card-venue">The Adora Grandview · Ngô Gia Tự</p>
+                <p class="wedding-count-label">Cùng đếm ngược đến ngày chung vui</p>
+                <div class="countgrid" role="group" aria-label="Đếm ngược đến giờ đón khách">
                     <div class="count"><strong id="days">000</strong><span>Ngày</span></div>
                     <div class="count"><strong id="hours">00</strong><span>Giờ</span></div>
                     <div class="count"><strong id="mins">00</strong><span>Phút</span></div>
                     <div class="count"><strong id="secs">00</strong><span>Giây</span></div>
                 </div>
-            </div>
+                <div class="wedding-calendar">
+                    <table aria-label="Lịch tháng 3 năm 2027, tiệc cưới vào thứ Bảy ngày 13">
+                        <caption>Tháng 03 <span>/ 2027</span></caption>
+                        <thead><tr><th scope="col">T2</th><th scope="col">T3</th><th scope="col">T4</th><th scope="col">T5</th><th scope="col">T6</th><th scope="col">T7</th><th scope="col">CN</th></tr></thead>
+                        <tbody>
+                            <tr><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td></tr>
+                            <tr><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td><time class="wedding-day" datetime="2027-03-13" aria-label="Ngày cưới, 13 tháng 3 năm 2027">13</time></td><td>14</td></tr>
+                            <tr><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td><td>20</td><td>21</td></tr>
+                            <tr><td>22</td><td>23</td><td>24</td><td>25</td><td>26</td><td>27</td><td>28</td></tr>
+                            <tr><td>29</td><td>30</td><td>31</td><td></td><td></td><td></td><td></td></tr>
+                        </tbody>
+                    </table>
+                    <p class="wedding-calendar-note">Một ngày đặc biệt, có bạn cùng chung vui.</p>
+                </div>
+                <a class="wedding-add-calendar" href="assets/phat-tai-my-nhan.ics" download>Thêm vào lịch</a>
+                <a class="wedding-confirm" href="#rsvp">Xác nhận tham dự</a>
+            </article>
         </section>
         <section class="section venue" id="venue">
             <img src="assets/photos/seaside.jpg" alt="Khoảnh khắc bên nhau của Phát Tài và Mỹ Nhàn" loading="lazy"
@@ -406,10 +454,10 @@
             <div>
                 <p class="eyebrow">Hẹn bạn ở đây</p>
                 <h2>Một nơi gặp gỡ,<br><em>thật nhiều niềm vui.</em></h2>
-                <p>White Palace Phạm Văn Đồng</p>
-                <p>108 Phạm Văn Đồng, Thành phố Hồ Chí Minh.<br>Mời bạn đến từ 17:30 để chụp ảnh và trò chuyện cùng
+                <p>The Adora Grandview · Ngô Gia Tự</p>
+                <p>421 Ngô Gia Tự, Phường An Đông, Thành phố Hồ Chí Minh.<br>Mời bạn đến từ 17:30 để chụp ảnh và trò chuyện cùng
                     chúng mình trước giờ khai tiệc.</p><a class="text-link"
-                    href="https://maps.google.com/?q=White+Palace+Pham+Van+Dong" target="_blank"
+                    href="https://maps.app.goo.gl/koJ1szEudwkDDtRN7" target="_blank"
                     rel="noopener noreferrer">Xem đường đến buổi tiệc ↗</a>
             </div>
         </section>
@@ -565,18 +613,29 @@
             <p class="eyebrow reveal">Leave a little love</p>
             <h2 class="reveal">Một lời chúc nhỏ,<br><em>một niềm vui thật lâu.</em></h2>
             <p class="reveal">Sự hiện diện của bạn là món quà quý giá nhất với chúng mình.</p>
-            <form id="form" class="reveal">
-                <input class="field" name="name" required maxlength="100" aria-label="Tên của bạn"
-                    placeholder="Tên của bạn *" autocomplete="name">
-                <input class="field" name="phone" type="tel" maxlength="30" aria-label="Số điện thoại"
-                    placeholder="Số điện thoại" autocomplete="tel">
-                <select class="field full" name="attendance" aria-label="Xác nhận tham dự">
-                    <option value="yes">Mình sẽ tham dự</option>
-                    <option value="no">Mình rất tiếc không thể tham dự</option>
-                </select>
-                <input class="field full" name="guests" type="number" min="1" max="10" aria-label="Số người tham dự"
-                    placeholder="Số người tham dự">
-                <textarea class="field full" name="message" rows="4" maxlength="2000" aria-label="Lời chúc phúc"
+            <form id="form" class="reveal" novalidate>
+                <p class="rsvp-optional full">Bạn điền những thông tin muốn chia sẻ nhé. Tất cả đều không bắt buộc.</p>
+                <input class="field" name="name" aria-label="Tên của bạn"
+                    placeholder="Tên của bạn" autocomplete="name">
+                <input class="field" name="phone" type="tel" aria-label="Số điện thoại"
+                    placeholder="Số điện thoại (không bắt buộc)" autocomplete="tel">
+                <fieldset class="rsvp-choice full">
+                    <legend>Bạn là khách của bên nào?</legend>
+                    <div class="rsvp-options">
+                        <label><input type="radio" name="side" value="groom"><span>Nhà trai<small>Chú rể Phát Tài</small></span></label>
+                        <label><input type="radio" name="side" value="bride"><span>Nhà gái<small>Cô dâu Mỹ Nhàn</small></span></label>
+                    </div>
+                </fieldset>
+                <fieldset class="rsvp-choice full">
+                    <legend>Bạn có đến chung vui không?</legend>
+                    <div class="rsvp-options">
+                        <label><input type="radio" name="attendance" value="yes"><span>Mình sẽ đến<small>Hẹn gặp trong ngày vui nhé</small></span></label>
+                        <label><input type="radio" name="attendance" value="no"><span>Tiếc quá, mình bận rồi<small>Gửi yêu thương từ xa</small></span></label>
+                    </div>
+                </fieldset>
+                <input class="field full" name="guests" inputmode="numeric" aria-label="Số người tham dự"
+                    placeholder="Số người tham dự (không bắt buộc)">
+                <textarea class="field full" name="message" rows="4" aria-label="Lời chúc phúc"
                     placeholder="Gửi đôi lời chúc đến cô dâu chú rể…"></textarea>
                 <div class="wish-honeypot" aria-hidden="true"><label>Để trống ô này<input name="website" tabindex="-1"
                             autocomplete="off"></label></div>
@@ -636,13 +695,19 @@
         <p class="small">Thứ Bảy · 13 · 03 · 2027 — 06/02/2027 âm lịch · Thành phố Hồ Chí Minh</p>
     </footer>
     <div class="toast" id="toast">Cảm ơn bạn! Lời xác nhận đã được ghi nhận ♡</div>
+    <button class="invitation-autoscroll" id="invitationAutoscroll" type="button" aria-pressed="false" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path class="autoscroll-play" d="m9 5 10 7-10 7Z"/><path class="autoscroll-pause" d="M9 5v14M15 5v14"/></svg>
+        <span>Tự cuộn thiệp</span>
+    </button>
     <script src="assets/ui-icons.js?v=20261225-10"></script>
-    <script src="assets/music.js?v=20261225-7"></script>
+    <script src="assets/music.js?v=20261228-1"></script>
     <script src="assets/swiper-bundle.min.js"></script>
-    <script src="assets/app.js?v=20261225-8"></script>
-    <script src="assets/photo-experience.js?v=20261225-14"></script>
+    <script src="assets/wedding-opening.js?v=2"></script>
+    <script src="assets/app.js?v=20261228-5"></script>
+    <script src="assets/photo-experience.js?v=20261228-1"></script>
     <script src="assets/section-reveal.js?v=20261214-2"></script>
-    <script src="assets/shared-guestbook.js?v=20261225-7"></script>
+    <script src="assets/shared-guestbook.js?v=20261228-1"></script>
+    <script src="assets/cinematic-invitation.js?v=20261228-2"></script>
 
     <script src="assets/mobile-depth.js?v=20260910-2"></script>
 

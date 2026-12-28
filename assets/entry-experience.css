@@ -1,0 +1,96 @@
+/* A small paper invitation, composed for a phone first. */
+.entry-loader.loader,#cover.entry-cover {
+    color:var(--entry-ink);
+    background:var(--entry-paper);
+    font-family:var(--entry-sans);
+    overflow-y:auto;
+    overscroll-behavior:contain;
+    scrollbar-gutter:stable;
+    -webkit-tap-highlight-color:transparent;
+}
+.entry-loader.loader::before,.entry-loader.loader::after,#cover.entry-cover::before,#cover.entry-cover::after { display:none; }
+.entry-eyebrow { font:500 10px/1.7 var(--entry-sans); letter-spacing:.19em; text-transform:uppercase; }
+.entry-loader.loader { display:flex; align-items:center; justify-content:center; padding:24px; transition:opacity .3s,visibility .3s; }
+.entry-loader.loader > .entry-loader-body { display:flex; flex-direction:column; align-items:center; gap:0; width:100%; padding:24px 0; text-align:center; }
+.entry-monogram { display:flex; align-items:center; justify-content:center; gap:4px; width:74px; height:86px; margin-bottom:24px; color:var(--entry-seal); border:1px solid var(--entry-rule); font:400 39px/1 var(--entry-serif); transform:rotate(-5deg); }
+.entry-monogram i { align-self:flex-end; margin-bottom:17px; color:var(--entry-gold); font-size:18px; }
+.entry-loader.loader .entry-eyebrow { margin:0 0 12px; color:var(--entry-muted); font-size:9px; }
+.entry-loader.loader h2 { margin:0; color:var(--entry-ink); font:400 32px/1.16 var(--entry-serif); letter-spacing:-.035em; }
+.entry-loader.loader h2 em { color:var(--entry-seal); font-weight:400; }
+.entry-loading-state { width:190px; max-width:100%; margin-top:26px; }
+.entry-loading-line { display:block; position:relative; height:1px; overflow:hidden; background:var(--entry-rule); }
+.entry-loading-line::after { content:''; position:absolute; inset:0; background:var(--entry-seal); transform-origin:left; animation:entry-loading 1.7s ease-in-out infinite; }
+.entry-loader.loader .entry-loading-state p { margin:12px 0 0; color:var(--entry-muted); font:400 11px/1.7 var(--entry-sans); letter-spacing:0; text-transform:none; }
+.entry-loading-skip { display:flex; align-items:center; gap:8px; min-height:44px; margin-top:6px; padding:8px 12px; border:0; background:none; color:var(--entry-accent); font:400 11px/1.5 var(--entry-sans); cursor:pointer; }
+.entry-loading-skip span { font-size:16px; }
+.entry-loading-skip:focus-visible { outline:var(--entry-focus); outline-offset:4px; }
+@keyframes entry-loading { from { transform:translateX(-30%) scaleX(.3); } to { transform:translateX(100%) scaleX(.3); } }
+#cover.entry-cover { display:flex; align-items:center; justify-content:center; min-height:0; padding:30px 24px; text-align:center; isolation:isolate; transition:opacity .45s ease,visibility .45s; }
+#cover.entry-cover:focus { outline:none; }
+
+#cover .entry-layout {width:min(100%,1200px);margin:auto;display:grid;grid-template-columns:1.08fr 1fr;gap:20px clamp(28px,4vw,48px);align-items:center;text-align:left}
+.entry-head,.entry-foot,.entry-strip {display:flex;align-items:center;justify-content:space-between;color:var(--entry-muted)}
+.entry-head,.entry-foot {grid-column:1/-1}
+.entry-head {padding-bottom:14px;border-bottom:1px solid var(--entry-rule)}
+.entry-head span:first-child {font:24px var(--entry-serif);color:var(--entry-ink)}
+.entry-head i,#cover #welcomeNames i {color:var(--entry-gold);font:italic .65em var(--entry-serif)}
+.entry-foot {padding-top:16px;border-top:1px solid var(--entry-rule);font:12px var(--entry-serif)}
+.entry-foot span:last-child {font:11px var(--entry-sans);letter-spacing:.06em}
+#cover .entry-visual,#cover .welcome-copy {min-width:0;width:100%;padding:0;text-align:left}
+#cover .welcome-photo,#cover .welcome-memory {display:block;position:relative;margin:0;padding:0;border:0;border-radius:2px;overflow:hidden;cursor:zoom-in;background:var(--entry-surface);box-shadow:none;translate:none}
+#cover .welcome-photo {width:100%;max-width:none;height:clamp(250px,49svh,420px)}
+#cover .entry-visual img {width:100%;height:100%;object-fit:cover;display:block}
+#cover .entry-visual img[hidden],.entry-photo-fallback,.is-unavailable .entry-photo-zoom {display:none}
+.is-unavailable .entry-photo-fallback {display:block;font:26px var(--entry-serif)}
+.entry-photo-zoom {position:absolute;right:16px;bottom:16px;background:var(--entry-paper);color:var(--entry-ink);border-radius:50%;padding:10px}
+.entry-photo-zoom svg {display:block;width:16px;height:16px}
+.entry-strip {margin-top:16px}
+#cover .entry-strip p {font:13px/1.6 var(--entry-serif);margin:0;text-align:left}
+#cover .welcome-memories {display:flex;gap:8px;margin:0}
+#cover .welcome-memory {width:48px;height:58px}
+#cover .entry-eyebrow {color:var(--entry-muted);margin:0 0 10px;letter-spacing:.12em}
+#cover .entry-head .entry-eyebrow {margin:0}
+#cover #welcomeNames {font:400 clamp(48px,5.8vw,72px)/1.07 var(--entry-serif);color:var(--entry-ink);margin:0;letter-spacing:-.045em;text-shadow:none}
+#cover #welcomeNames .welcome-name {display:block;font:inherit;color:inherit;margin:0}
+#cover #welcomeNames .welcome-name-bride {font-style:italic}
+#cover #welcomeInvitation {font:17px/1.5 var(--entry-serif);color:var(--entry-muted);margin:14px 0 20px}
+.entry-date {display:flex;align-items:center;border-top:1px solid var(--entry-rule);padding-top:16px;font:500 13px var(--entry-sans)}
+.entry-date b {font:46px/1 var(--entry-serif);padding-right:16px;margin-right:16px;border-right:1px solid var(--entry-rule)}
+#cover .entry-place {margin:12px 0 20px;font:16px var(--entry-serif)}
+.entry-place small,.entry-date small {display:block;color:var(--entry-muted);margin-top:6px;font:12px var(--entry-sans)}
+#cover .open-btn {display:flex;align-items:center;justify-content:space-between;width:min(100%,310px);min-width:0;min-height:54px;margin:0;padding:0 22px;background:var(--entry-accent);color:var(--entry-on-accent);border:0;border-radius:2px;box-shadow:none;font:600 14px var(--entry-sans);cursor:pointer;translate:none;transform:none}
+#cover .open-btn:hover {background:var(--entry-accent-hover)}
+#cover button:focus-visible {outline:var(--entry-focus);outline-offset:3px}
+#cover .opening-status,#cover .opening-skip[hidden] {position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+#cover.open {opacity:0;visibility:hidden;pointer-events:none;transform:none}
+#cover.is-opening .entry-layout {opacity:0;transform:translateY(-12px);transition:opacity .5s,transform .5s}
+@media(max-width:767px){
+    #cover.entry-cover {padding:16px}
+    #cover .entry-layout {grid-template-columns:1fr;max-width:480px;gap:14px}
+    #cover .welcome-photo {height:clamp(150px,29svh,300px)}
+    #cover .entry-strip {margin-top:8px}
+    #cover .entry-strip p {font-size:12px}
+    #cover .welcome-memory {width:44px;height:48px}
+    #cover #welcomeNames {font-size:clamp(29px,8.7vw,43px)}
+    #cover #welcomeNames .welcome-name {display:inline}
+    #cover #welcomeNames i {margin-inline:5px}
+    #cover .entry-eyebrow {font-size:9px;margin-bottom:6px}
+    #cover #welcomeInvitation {margin:8px 0 12px;font-size:15px}
+    .entry-date {padding-top:10px}
+    #cover .entry-place {margin:10px 0 12px}
+    #cover .open-btn {width:100%;min-height:48px}
+    .entry-foot {padding-top:10px}
+}
+@media(max-width:767px) and (max-height:700px){
+    #cover.entry-cover {padding:10px 14px}
+    #cover .entry-layout {gap:9px}
+    .entry-head {padding-bottom:6px}
+    #cover .welcome-photo {height:24svh}
+    #cover .entry-strip {margin-top:5px}
+    #cover .welcome-memory {height:44px}
+    .entry-date b {font-size:38px}
+}
+@media(prefers-reduced-motion:reduce){
+    .entry-loader.loader,#cover.entry-cover,#cover.is-opening .entry-layout {transition:none}
+    .entry-loading-line::after {animation:none;transform:scaleX(.5)}
+}

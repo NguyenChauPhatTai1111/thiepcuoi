@@ -70,19 +70,20 @@ function save_document(string $file, array $responses): void {
 }
 
 function validate_response(array $data): array {
-    $name = $data['name'] ?? null; $phone = $data['phone'] ?? '';
-    $attendance = $data['attendance'] ?? 'yes'; $guests = $data['guests'] ?? '';
+    $name = $data['name'] ?? ''; $phone = $data['phone'] ?? '';
+    $attendance = $data['attendance'] ?? ''; $guests = $data['guests'] ?? '';
+    $side = $data['side'] ?? '';
     $message = $data['message'] ?? ''; $id = $data['submissionId'] ?? null;
-    $length = static fn(string $value): int => function_exists('mb_strlen') ? mb_strlen($value, 'UTF-8') : preg_match_all('/./us', $value);
-    if (!is_string($name) || trim($name) === '' || $length($name) > 100 ||
-        !is_string($phone) || $length($phone) > 30 || !is_string($message) || $length($message) > 2000 ||
-        !in_array($attendance, ['yes','no'], true) || ($data['website'] ?? '') !== '' ||
-        ($guests !== '' && ((!is_string($guests) && !is_int($guests) && !is_float($guests)) || !is_numeric($guests) || (float)$guests !== floor((float)$guests) || (float)$guests < 1 || (float)$guests > 10)) ||
+    if (!is_string($name) || !is_string($phone) || !is_string($message) ||
+        !in_array($attendance, ['','yes','no'], true) || !in_array($side, ['','groom','bride'], true) || ($data['website'] ?? '') !== '' ||
+        (!is_string($guests) && !is_int($guests) && !is_float($guests)) ||
         ($id !== null && (!is_string($id) || !preg_match('/^[a-z0-9-]{16,80}$/i', $id)))) {
         throw new WishError(400, 'INVALID_RESPONSE', 'Bạn kiểm tra lại tên, số người và nội dung lời chúc nhé.');
     }
-    return ['id'=>$id ?? bin2hex(random_bytes(16)), 'name'=>trim($name), 'phone'=>trim($phone),
-        'attendance'=>$attendance, 'guests'=>$guests === '' ? null : (int)$guests, 'message'=>trim($message),
+    $guestText = trim((string)$guests);
+    $guestCount = $guestText === '' ? null : (is_numeric($guestText) && abs((float)$guestText) <= 9007199254740991 && (float)$guestText === floor((float)$guestText) ? (int)$guestText : $guestText);
+    return ['id'=>$id ?? bin2hex(random_bytes(16)), 'name'=>trim($name) === '' ? 'Khách mời' : trim($name), 'phone'=>trim($phone),
+        'attendance'=>$attendance, 'side'=>$side, 'guests'=>$guestCount, 'message'=>trim($message),
         'created_at'=>(new DateTimeImmutable('now', new DateTimeZone('UTC')))->format('Y-m-d\TH:i:s.v\Z')];
 }
 
@@ -107,8 +108,8 @@ try {
         $result = with_document(true, static function(array $responses, string $file) use ($response): array {
             foreach ($responses as $existing) {
                 if (($existing['id'] ?? null) !== $response['id']) continue;
-                foreach (['name','phone','attendance','guests','message'] as $key) {
-                    if (($existing[$key] ?? null) !== $response[$key]) throw new WishError(409, 'SUBMISSION_CONFLICT', 'Thông tin gửi lại đã thay đổi. Bạn tải lại trang rồi gửi nhé.');
+                foreach (['name','phone','attendance','guests','message','side'] as $key) {
+                    if (($existing[$key] ?? ($key === 'side' ? '' : null)) !== $response[$key]) throw new WishError(409, 'SUBMISSION_CONFLICT', 'Thông tin gửi lại đã thay đổi. Bạn tải lại trang rồi gửi nhé.');
                 }
                 return ['created'=>false, 'wishes'=>public_wishes($responses)];
             }

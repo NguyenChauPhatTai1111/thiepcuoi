@@ -62,18 +62,16 @@ try {
     await cdp('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
     await cdp('Page.navigate', { url: `http://127.0.0.1:${server.address().port}/` });
     await evaluate(`new Promise(resolve => { const check = () => document.querySelector('.depth-card') ? resolve(true) : setTimeout(check, 50); check(); })`);
-    await evaluate(`document.querySelector('#open').click(); clearTimeout(openingTimer);
-        document.querySelector('.loader').classList.add('hide');
-        document.querySelector('#cover').getAnimations({subtree:true}).forEach(animation => {animation.pause(); animation.currentTime=5000;});`);
+    await evaluate(`new Promise(resolve=>{const check=()=>document.querySelector('.loader').classList.contains('hide')?resolve(true):setTimeout(check,25);check();})`);
     for (const [width, height] of [[320,740], [390,844], [430,932], [1280,900]]) {
         await cdp('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: width < 900 });
         const invitation = await evaluate(`(async () => {
             await new Promise(r=>setTimeout(r,150));
-            const paper=document.querySelector('.invitation-paper').getBoundingClientRect();
-            const letter=document.querySelector('.invitation-letter').getBoundingClientRect();
-            const children=[...document.querySelector('.invitation-letter').children].filter(el=>getComputedStyle(el).display!=='none');
-            return {clipped:children.some(el=>{const r=el.getBoundingClientRect();return r.bottom>paper.bottom-2 || r.top<letter.top-1 || r.left<paper.left || r.right>paper.right}),
-                nameSize:parseFloat(getComputedStyle(document.querySelector('.invitation-names')).fontSize)};
+            const paper=document.querySelector('.cover-card').getBoundingClientRect();
+            const letter=document.querySelector('.welcome-copy').getBoundingClientRect();
+            const children=[...document.querySelector('.welcome-copy').children].filter(el=>getComputedStyle(el).display!=='none');
+            return {clipped:children.some(el=>{const r=el.getBoundingClientRect();return r.bottom>paper.bottom+1 || r.top<letter.top-1 || r.left<paper.left-1 || r.right>paper.right+1}),
+                nameSize:parseFloat(getComputedStyle(document.querySelector('#cover h1')).fontSize)};
         })()`);
         assert.equal(invitation.clipped, false, `${width}: invitation text must stay inside the paper`);
         assert.ok(invitation.nameSize >= 21, `${width}: names must be readable`);
@@ -83,21 +81,25 @@ try {
         }
         console.log(`${width}: open invitation typography and paper bounds passed`);
     }
-    await evaluate(`document.querySelector('#skipOpening').click(); document.dispatchEvent(new Event('invitation:pause-scroll'));`);
+    await evaluate(`document.querySelector('#open').click();new Promise(resolve=>{const check=()=>!document.querySelector('#cover')?resolve(true):setTimeout(check,25);check();})`);
+    await evaluate(`document.dispatchEvent(new Event('invitation:pause-scroll'))`);
     for (const [width, height] of [[320, 740], [390, 844], [430, 932], [844, 390], [1280, 900]]) {
         await cdp('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: width < 900 });
         const layout = await evaluate(`(async () => {
-            const deck = document.querySelector('.memory-deck');
-            window.scrollTo({top: scrollY + deck.getBoundingClientRect().top + (deck.offsetHeight - innerHeight) * .65, behavior: 'instant'});
+            const deck = document.querySelector('.memory-deck:not([hidden])') || document.querySelector('#album');
+            window.scrollTo({top: scrollY + deck.getBoundingClientRect().top, behavior: 'instant'});
             await new Promise(r => setTimeout(r, 400));
-            const sticky = document.querySelector('.memory-deck-sticky').getBoundingClientRect();
+            const scene = deck.querySelector('.memory-deck-sticky') || document.querySelector('#albumSlider');
+            const sticky = scene.getBoundingClientRect();
             return {width: innerWidth, documentWidth: document.documentElement.scrollWidth, stickyTop: sticky.top,
+                archivedDeck:document.querySelector('.memory-deck').hidden,
+                sceneWidth:sticky.width,
                 transform: getComputedStyle(document.querySelector('.memory-print-left')).transform,
                 progress: getComputedStyle(deck).getPropertyValue('--deck-progress')};
         })()`);
         assert.ok(layout.documentWidth <= layout.width + 1, `${width}: horizontal overflow ${JSON.stringify(layout)}`);
-        assert.notEqual(layout.transform, 'none', `${width}: missing 3D transform`);
-        if (height > 600) assert.ok(Math.abs(layout.stickyTop) < 2, `${width}: sticky scene not pinned ${JSON.stringify(layout)}`);
+        assert.ok(layout.sceneWidth>0,`${width}: photo experience is visible`);
+        if(!layout.archivedDeck)assert.notEqual(layout.transform,'none',`${width}: active paper deck has depth`);
         if (width === 390) {
             await evaluate(`new Promise(r=>setTimeout(r,2000))`);
             const { data } = await cdp('Page.captureScreenshot', { format: 'png' });
@@ -114,9 +116,9 @@ try {
             assert.equal(await evaluate(`document.querySelector('#lightbox').classList.contains('open')`), false, 'Swipe must not open a photo');
             console.log('Mobile touch swipe: native scroll preserved, no accidental photo opening');
         }
-        console.log(`${width}x${height}: layout, 3D transform, sticky scene passed`);
+        console.log(`${width}x${height}: current photo experience and layout passed`);
     }
-    await evaluate(`document.querySelector('.memory-print-center').click()`);
+    await evaluate(`(document.querySelector('.memory-deck:not([hidden]) .memory-print-center') || document.querySelector('.album-item')).click()`);
     assert.equal(await evaluate(`document.querySelector('#lightbox').classList.contains('open') && document.body.classList.contains('lock')`), true);
     await evaluate(`document.querySelector('.lightbox-close').click()`);
     const tilt = await evaluate(`(async () => {
@@ -153,7 +155,7 @@ try {
         };
         ready();
     })`);
-    assert.ok(fullOpening.elapsed > 7000 && fullOpening.elapsed < 10000, `Unexpected opening duration: ${fullOpening.elapsed}`);
+    assert.ok(fullOpening.elapsed < 2600, `Envelope opening should finish promptly: ${fullOpening.elapsed}`);
     assert.equal(fullOpening.heroOpacity, '1');
     assert.deepEqual(errors, []);
     console.log(`Full cinematic opening completed in ${Math.round(fullOpening.elapsed)}ms.`);

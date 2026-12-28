@@ -8,7 +8,7 @@ import { createWishHandler, sendJson } from './lib/wishes-handler.mjs';
 const root = dirname(fileURLToPath(import.meta.url));
 const assetsRoot = resolve(root,'assets') + sep;
 const wishes = createWishHandler(createRuntimeWishStore());
-const mime = { '.html':'text/html; charset=utf-8', '.css':'text/css; charset=utf-8', '.js':'text/javascript; charset=utf-8', '.json':'application/json; charset=utf-8', '.svg':'image/svg+xml', '.png':'image/png', '.jpg':'image/jpeg', '.webp':'image/webp', '.mp3':'audio/mpeg' };
+const mime = { '.html':'text/html; charset=utf-8', '.css':'text/css; charset=utf-8', '.js':'text/javascript; charset=utf-8', '.json':'application/json; charset=utf-8', '.ics':'text/calendar; charset=utf-8', '.svg':'image/svg+xml', '.png':'image/png', '.jpg':'image/jpeg', '.webp':'image/webp', '.mp3':'audio/mpeg' };
 const server = http.createServer(async (req,res) => {
     try {
         const pathname = new URL(req.url,'http://localhost').pathname;

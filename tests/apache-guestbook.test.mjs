@@ -47,7 +47,7 @@ DirectoryIndex index.html
     SetHandler application/x-httpd-php
 </FilesMatch>
 `);
-    const child=spawn(resolve(apache,'bin/httpd.exe'),['-X','-f',config],{
+    const child=spawn(resolve(apache,'bin/httpd.exe'),['-X','-f',localPath(config)],{
         windowsHide:true,stdio:['ignore','pipe','pipe'],
         env:{...process.env,PATH:php+';'+process.env.PATH,WEDDING_DATA_FILE:resolve(artifacts,'responses.json')}
     });
@@ -71,6 +71,14 @@ DirectoryIndex index.html
         assert.ok(parallel.every(result=>result.status===201));
         const saved=JSON.parse(await readFile(resolve(artifacts,'responses.json'),'utf8'));
         assert.equal(saved.responses.length,9);assert.equal(saved.responses.at(-1).phone,'0901234567');
+        assert.equal((await send({})).status,201);
+        const optional={side:'bride',guests:'',submissionId:'optional-test-1234567890'};
+        assert.equal((await send(optional)).status,201);
+        assert.equal((await send(optional)).status,200);
+        assert.equal((await send({...optional,side:'groom'})).status,409);
+        const optionalSaved=JSON.parse(await readFile(resolve(artifacts,'responses.json'),'utf8')).responses[0];
+        assert.equal(optionalSaved.name,'Khách mời');assert.equal(optionalSaved.side,'bride');
+        assert.equal(optionalSaved.guests,null);assert.equal(optionalSaved.phone,'');assert.equal(optionalSaved.attendance,'');
         assert.equal((await fetch(base+'data/responses.json')).status,403);
         assert.equal((await fetch(base+'lib/wish-store.mjs')).status,403);
         assert.equal((await fetch(base+'api/wishes',{method:'POST',headers:{'Content-Type':'application/json',Origin:'https://another-site.example'},body:JSON.stringify(submission)})).status,403);

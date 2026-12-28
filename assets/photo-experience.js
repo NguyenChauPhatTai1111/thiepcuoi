@@ -103,7 +103,7 @@
         addPagePhoto(button, photo(button.dataset.photo, button.dataset.caption));
     });
     document.querySelectorAll('main img').forEach(img => {
-        if (img.closest('[hidden], .person, #albumSlider, #bridePhotoGrid, .story-photos') || img.matches('.section-flower, [aria-hidden="true"]')) return;
+        if (img.closest('[hidden], .person, #albumSlider, #bridePhotoGrid, .story-photos') || img.matches('.section-flower, .couple-cutout, [aria-hidden="true"]')) return;
         let button = img.closest('button');
         if (!button) {
             button = document.createElement('button'); button.type = 'button'; button.className = 'photo-frame';

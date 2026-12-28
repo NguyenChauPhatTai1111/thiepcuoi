@@ -1,0 +1,34 @@
+/* A keepsake calendar, in the invitation's olive and warm paper palette. */
+main .countdown { align-items:center; }
+main .wedding-details { width:100%; max-width:480px; justify-self:center; box-sizing:border-box; padding:38px clamp(20px,4vw,42px); border-radius:18px; background:#555e4c; color:#f5f0e5; text-align:center; box-shadow:0 12px 36px #343b2520; }
+main .wedding-details .wedding-card-kicker { margin:0 0 12px; color:#d4d8c7; font:400 9px/1.8 'DM Sans',Arial,sans-serif; letter-spacing:.18em; text-transform:uppercase; }
+main .wedding-details h3 { margin:0 0 26px; color:inherit; font:400 clamp(24px,3vw,32px)/1.3 'Old Standard TT',Georgia,serif; }
+main .wedding-details .wedding-card-intro { margin:0 0 18px; color:inherit; font-size:13px; }
+.wedding-card-date { display:flex; align-items:center; justify-content:center; gap:16px; }
+.wedding-card-date > strong { font:400 62px/1 'Old Standard TT',Georgia,serif; }
+.wedding-card-date > span { padding-left:16px; border-left:1px solid #f5f0e550; text-align:left; font:400 12px/1.8 'DM Sans',Arial,sans-serif; }
+.wedding-card-date em { display:block; font:400 17px/1.8 'Old Standard TT',Georgia,serif; }
+main .wedding-details .wedding-lunar { margin:18px 0 24px; color:#d4d8c7; font-size:11px; }
+.wedding-card-times { display:flex; justify-content:center; gap:48px; }
+main .wedding-card-times p { margin:0; color:#d4d8c7; font-size:11px; }
+.wedding-card-times strong { display:block; margin-top:5px; color:#fffaf0; font:400 21px/1.4 'Old Standard TT',Georgia,serif; }
+main .wedding-details .wedding-card-venue { margin:18px 0 26px; color:#f5f0e5; font-size:12px; }
+main .wedding-details .wedding-count-label { margin:0 0 10px; color:#d4d8c7; font-size:11px; }
+main .wedding-details .countgrid { border-color:#f5f0e530; }
+main .wedding-details .count { padding:17px 4px; }
+main .wedding-details .count + .count::before { top:17px; bottom:17px; background:#f5f0e530; }
+main .wedding-details .count strong { color:#fffaf0; font-size:clamp(26px,3.5vw,40px); letter-spacing:-.03em; }
+main .wedding-details .count span { color:#d4d8c7; font-size:10px; }
+.wedding-calendar { margin:26px 0 22px; padding:20px 12px 14px; border-radius:12px; background:#eee9df; color:#444c3d; }
+.wedding-calendar table { width:100%; border-collapse:collapse; table-layout:fixed; font:400 12px/1.5 'Old Standard TT',Georgia,serif; }
+.wedding-calendar caption { padding-bottom:15px; font:italic 24px/1.4 'Old Standard TT',Georgia,serif; }
+.wedding-calendar caption span { font-size:17px; }
+.wedding-calendar th { padding:8px 0; border-block:1px solid #68705f45; color:#79816c; font:400 9px/1.5 'DM Sans',Arial,sans-serif; }
+.wedding-calendar td { height:34px; padding:2px 0; text-align:center; }
+.wedding-day { position:relative; z-index:0; display:inline-flex; width:30px; height:30px; align-items:center; justify-content:center; color:#fffaf0; font-weight:700; }
+.wedding-day::before { content:''; position:absolute; z-index:-1; inset:0 -1px; background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 30'%3E%3Cpath fill='%2368705f' d='M16 28C13 25 1 17 1 9C1 0 12-2 16 6C20-2 31 0 31 9C31 17 19 25 16 28Z'/%3E%3C/svg%3E"); }
+main .wedding-details .wedding-calendar-note { margin:10px 0 0; color:#7b816e; font-size:10px; }
+main .wedding-details .wedding-add-calendar { display:table; margin:0 auto 18px; padding:8px; color:#f5f0e5; text-decoration:underline; text-underline-offset:4px; font-size:12px; }
+main .wedding-details .wedding-confirm { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 25px; border-radius:30px; background:#eee9df; color:#444c3d; font:400 12px/1.5 'DM Sans',Arial,sans-serif; text-decoration:none; }
+.wedding-details a:focus-visible { outline:2px solid #f5f0e5; outline-offset:5px; }
+@media(max-width:700px) { main .countdown .wedding-details { margin-top:32px; } }

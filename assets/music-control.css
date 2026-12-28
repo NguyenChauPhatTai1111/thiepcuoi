@@ -1,0 +1,13 @@
+/* The music control names its action and moves only while audio is playing. */
+body > #music.music { display:flex; align-items:center; justify-content:center; gap:9px; width:auto; min-width:110px; height:46px; padding:0 15px; right:20px; bottom:calc(76px + env(safe-area-inset-bottom,0px)); border:1px solid #89917c65; border-radius:28px; background:#fffdf5f5; color:#66715b; box-shadow:0 4px 18px #333c2818; transition:background .25s,color .25s,border-color .25s; }
+body > #music.music::after { content:attr(data-label); display:block; position:static; width:auto; height:auto; border-radius:0; background:none; font:500 11px/1.5 'DM Sans',Arial,sans-serif; white-space:nowrap; }
+body > #music.music .ui-icon { width:21px; height:21px; animation:none; }
+body > #music.music.playing { color:#f8f7ee; background:#68705ff5; border-color:#68705f; }
+@media(prefers-reduced-motion:no-preference) {
+    body > #music.music.playing { animation:music-control-pulse 2.5s ease-out infinite; }
+    body > #music.music.playing .ui-icon { transform-origin:center; animation:music-note-dance 1.6s ease-in-out infinite; }
+    @keyframes music-control-pulse { 0% { box-shadow:0 0 0 0 #68705f40,0 4px 18px #333c2818; } 75%,100% { box-shadow:0 0 0 11px #68705f00,0 4px 18px #333c2818; } }
+    @keyframes music-note-dance { 0%,100% { transform:rotate(-12deg) translateY(1px); } 50% { transform:rotate(12deg) translateY(-2px); } }
+}
+body > #music.music:focus-visible { outline:2px solid #68705f; outline-offset:5px; }
+@media(max-width:700px) { body > #music.music { right:16px; min-width:102px; height:44px; padding:0 12px; } }

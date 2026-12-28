@@ -12,12 +12,14 @@ function updateMusicState(active) {
     music.classList.toggle('playing', active);
     music.setAttribute('aria-pressed', String(active));
     music.setAttribute('aria-label', active ? 'Tắt nhạc' : 'Bật nhạc');
+    music.dataset.label = active ? 'Tắt nhạc' : 'Bật nhạc';
     window.WeddingIcons.set(music, active ? 'music' : 'music-off');
     music.title = active ? 'Tắt nhạc nền' : 'Bật nhạc nền';
 }
 function setMusicVolume(volume) {
     backgroundMusic.volume = Math.max(0, Math.min(1, volume / 100));
 }
+updateMusicState(false);
 async function toggle(value) {
     musicWanted = value ?? !musicWanted;
     const request = ++musicRequest;

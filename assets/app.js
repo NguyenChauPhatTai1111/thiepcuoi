@@ -63,7 +63,9 @@ openButton.addEventListener('click', () => {
     openButton.disabled = true;
     cover.classList.add('is-opening');
     openingStatus.textContent = 'Mời bạn cùng chung vui…';
-    openingTimer = setTimeout(finishInvitationOpening, openingMotion.matches ? 0 : 180);
+    const animate = !openingMotion.matches && cover.querySelector('.welcome-photo img')?.naturalWidth;
+    openingTimer = setTimeout(finishInvitationOpening, openingMotion.matches ? 0 : animate ? 1550 : 180);
+    if (animate) document.dispatchEvent(new CustomEvent('invitation:opening'));
 });
 skipOpening.addEventListener('click', finishInvitationOpening);
 openingMotion.addEventListener('change', () => { if (openingMotion.matches) finishInvitationOpening(); });

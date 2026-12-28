@@ -1,0 +1,60 @@
+/* Layered portraits and gentle movement, using the couple's own photographs. */
+main .couple-scene { display:grid; grid-template-columns:1fr 1fr; gap:5%; align-items:center; overflow:hidden; background:#f0efe7; padding-block:100px; }
+.couple-scene-copy { position:relative; z-index:2; }
+main .couple-scene-copy h2 { font-size:clamp(40px,4.7vw,68px); }
+main .couple-scene-copy > p:not(.eyebrow) { color:#7b806f; font-size:15px; line-height:1.9; }
+.couple-scene-signature { display:block; margin:28px 0 20px; color:#69715c; font:italic 27px/1.5 'Old Standard TT',Georgia,serif; }
+.couple-scene-signature i { padding:0 8px; font-size:21px; }
+.couple-scene-art { position:relative; min-width:0; height:650px; isolation:isolate; }
+.couple-scene-backdrop { position:absolute; inset:5% 3% 18% 20%; border:7px solid #fffdf5; border-radius:160px 160px 8px 8px; background:url('photos/seaside.jpg') center/cover; transform:rotate(7deg); box-shadow:0 12px 30px #474f3d12; }
+.couple-scene-orbit { position:absolute; inset:0 8% 6% 0; border:1px solid #a6ad9650; border-radius:50%; transform:rotate(-20deg); }
+.couple-scene-word { position:absolute; top:8%; left:0; z-index:2; color:#69715c70; font:italic clamp(54px,6.5vw,90px)/1 'Old Standard TT',Georgia,serif; transform:rotate(-9deg); }
+.couple-cutout-button { display:block; position:absolute; z-index:3; inset:7% -4% 0 -9%; padding:0; border:0; background:transparent; cursor:zoom-in; }
+.couple-cutout { display:block; width:100%; height:100%; object-fit:contain; object-position:center bottom; filter:drop-shadow(2px 0 0 #fffdf5) drop-shadow(-2px 0 0 #fffdf5) drop-shadow(0 -2px 0 #fffdf5) drop-shadow(0 8px 9px #333d251a); }
+.couple-cutout-button:focus-visible { outline:2px solid #68705f; outline-offset:4px; border-radius:12px; }
+.couple-scene-date { position:absolute; z-index:4; right:0; bottom:3%; padding:10px 16px; background:#fffdf5e8; color:#69715c; font:400 11px/1.6 'DM Sans',Arial,sans-serif; letter-spacing:.18em; transform:rotate(-6deg); }
+body > .invitation-autoscroll { position:fixed; z-index:85; bottom:calc(19px + env(safe-area-inset-bottom,0px)); left:50%; transform:translateX(-50%); display:flex; align-items:center; gap:7px; max-width:calc(100vw - 145px); min-height:44px; padding:9px 14px; border:1px solid #7d867333; border-radius:30px; background:#f9f8f1f2; backdrop-filter:blur(10px); color:#66715b; box-shadow:0 3px 16px #333c2812; cursor:pointer; font:400 10px/1.5 'DM Sans',Arial,sans-serif; }
+.invitation-autoscroll svg { flex:none; width:17px; height:17px; }
+.invitation-autoscroll[hidden],body.lock .invitation-autoscroll,.autoscroll-pause { display:none; }
+.invitation-autoscroll[aria-pressed="true"] .autoscroll-play { display:none; }
+.invitation-autoscroll[aria-pressed="true"] .autoscroll-pause { display:block; }
+.invitation-autoscroll:focus-visible { outline:2px solid #68705f; outline-offset:4px; }
+@media(prefers-reduced-motion:no-preference) {
+    .cinema-ready { opacity:0; transform:translateY(24px); transition:opacity 1s ease,transform 1.2s cubic-bezier(.2,.65,.3,1); transition-delay:var(--cinema-delay,0ms); }
+    .cinema-ready.cinema-visible { opacity:1; transform:none; }
+    .couple-scene.section-visible .couple-scene-word { animation:couple-word-float 6s ease-in-out infinite; }
+    .couple-scene.section-visible .couple-scene-orbit { animation:couple-orbit-sway 9s ease-in-out infinite; }
+    @keyframes couple-word-float { 50% { transform:translateY(-9px) rotate(-6deg); } }
+    @keyframes couple-orbit-sway { 50% { transform:rotate(-12deg) scale(1.02); } }
+}
+body.cinema-suspended .couple-scene * { animation-play-state:paused !important; }
+@media(max-width:700px) {
+    main .couple-scene { grid-template-columns:1fr; gap:18px; padding:70px 7% 48px; }
+    .couple-scene-copy { text-align:center; }
+    main .couple-scene-copy h2 { font-size:clamp(36px,10vw,48px); }
+    .couple-scene-signature { margin:20px 0 14px; }
+    .couple-scene-art { width:100%; max-width:430px; height:auto; aspect-ratio:3/4; margin:0 auto; }
+    .couple-scene-word { top:10%; font-size:64px; }
+    body > .invitation-autoscroll { bottom:calc(19px + env(safe-area-inset-bottom,0px)); font-size:9px; padding-inline:11px; }
+}
+.love-companions {
+    position:fixed;
+    inset:calc(env(safe-area-inset-top,0px) + 10px) 4px auto;
+    z-index:3;
+    display:flex;
+    justify-content:space-between;
+    pointer-events:none;
+}
+.love-companions > div {
+    width:clamp(44px,13vw,78px);
+    aspect-ratio:1;
+    overflow:hidden;
+}
+.love-companions canvas { display:block; max-width:none; height:100%; }
+body.lock > .love-companions,
+body:has(dialog[open],input:focus,textarea:focus,select:focus,.lightbox.open) > :is(.love-companions,.love-archers) {
+    visibility:hidden;
+}
+@media (prefers-reduced-motion:reduce) {
+    .love-companions,.love-archers { display:none; }
+}

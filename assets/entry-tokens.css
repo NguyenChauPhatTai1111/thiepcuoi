@@ -1,0 +1,28 @@
+/* Shared language for the loading and invitation entry screens. */
+:root {
+    --entry-paper:#f6f3eb;
+    --entry-surface:#eae8de;
+    --entry-ink:#2e382d;
+    --entry-muted:#626a5b;
+    --entry-accent:#4e604a;
+    --entry-accent-hover:#3b4d38;
+    --entry-gold:#82704e;
+    --entry-rule:#d4d6c8;
+    --entry-on-accent:#fffdf6;
+    --entry-serif:'Old Standard TT',Georgia,serif;
+    --entry-sans:'DM Sans',Arial,sans-serif;
+    --entry-space-1:4px;
+    --entry-space-2:8px;
+    --entry-space-3:12px;
+    --entry-space-4:16px;
+    --entry-space-5:24px;
+    --entry-space-6:32px;
+    --entry-space-7:48px;
+    --entry-radius:2px;
+    --entry-focus:2px solid var(--entry-accent);
+    --entry-ease:cubic-bezier(.2,.65,.3,1);
+    --entry-envelope:#e8e1d3;
+    --entry-envelope-light:#f1eadf;
+    --entry-envelope-dark:#ddd3c1;
+    --entry-seal:#80534f;
+}

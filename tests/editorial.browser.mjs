@@ -46,7 +46,7 @@ try {
     const pending = new Map(), errors = [];
     socket.onmessage = event => {
         const message = JSON.parse(event.data);
-        if (message.method === 'Runtime.exceptionThrown') errors.push(message.params.exceptionDetails.text);
+        if (message.method === 'Runtime.exceptionThrown') errors.push(message.params.exceptionDetails.exception?.description || message.params.exceptionDetails.text);
         const call = pending.get(message.id);
         if (call) { pending.delete(message.id); clearTimeout(call.timer); message.error ? call.reject(message.error) : call.done(message.result); }
     };
@@ -95,7 +95,15 @@ try {
     await evaluate(`document.querySelector('#open').click()`);
     const sleep = ms => new Promise(done => setTimeout(done,ms));
     const scrollTo = async selector => evaluate(`document.querySelector(${JSON.stringify(selector)}).scrollIntoView({behavior:'instant',block:'start'})`);
-    await sleep(1400);
+    await sleep(4200);
+    assert.equal(await evaluate(`document.querySelector('#invitationAutoscroll').getAttribute('aria-pressed')`),'true');
+    const autoStart=await evaluate('scrollY'); await sleep(600);
+    assert.ok(await evaluate('scrollY')>autoStart+8,'invitation automatically scrolls after opening');
+    await evaluate(`document.querySelector('#invitationAutoscroll').click()`);
+    const autoPaused=await evaluate('scrollY');await sleep(200);
+    assert.equal(await evaluate('scrollY'),autoPaused,'pause stops automatic scrolling');
+    await evaluate(`document.querySelector('#invitationAutoscroll').click();window.dispatchEvent(new WheelEvent('wheel',{deltaY:10}))`);
+    assert.equal(await evaluate(`document.querySelector('#invitationAutoscroll').getAttribute('aria-pressed')`),'false','manual scrolling pauses autoplay');
     await scrollTo('.intro'); await sleep(100);
     assert.equal(await evaluate(`document.querySelector('.intro').classList.contains('section-visible')`),true);
     const fadeStart=await evaluate(`Number(getComputedStyle(document.querySelector('.intro > .reveal')).opacity)`);
@@ -114,11 +122,15 @@ try {
         console.log(`${width}px: no horizontal overflow`);
     }
     // Screenshot each section after real delayed reveal on phone and desktop.
+    const calendar=await evaluate(`(()=>{const card=document.querySelector('.wedding-details'), day=card.querySelector('.wedding-day');return {date:day.dateTime,column:day.closest('td').cellIndex,days:card.querySelectorAll('tbody td').length,download:card.querySelector('[download]').getAttribute('href'),rsvp:card.querySelector('.wedding-confirm').getAttribute('href'),countdown:document.querySelector('.countdown').dataset.weddingDate}})()`);
+    assert.equal(calendar.date,'2027-03-13');assert.equal(calendar.column,5,'wedding falls on Saturday');
+    assert.equal(calendar.days,35);assert.equal(calendar.rsvp,'#rsvp');
+    assert.equal(calendar.download,'assets/phat-tai-my-nhan.ics');assert.equal(calendar.countdown,'2027-03-13T17:30:00+07:00');
     for(const width of [390,1280]) {
         await cdp('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<700});
         await evaluate(`document.querySelectorAll('main > section').forEach(s=>s.classList.add('section-visible'));window.scrollTo({top:0,behavior:'instant'});`);
         await sleep(2000);
-        for(const [name,selector] of [['hero','.hero'],['couple','#couple'],['families','#families'],['bride','#bride-gallery'],['story','#story'],['event','#event'],['album','#album'],['rsvp','#rsvp']]) {
+        for(const [name,selector] of [['hero','.hero'],['couple','#couple'],['cutout','#our-moment'],['families','#families'],['bride','#bride-gallery'],['story','#story'],['event','#event'],['calendar','.wedding-details'],['album','#album'],['rsvp','#rsvp']]) {
             await scrollTo(selector); await sleep(400);
             const {data}=await cdp('Page.captureScreenshot',{format:'png'});
             await writeFile(resolve(root,'design-preview',`editorial-${name}-${width}.png`),Buffer.from(data,'base64'));
@@ -144,8 +156,8 @@ try {
     assert.equal(manifest.length,30);
     for(const entry of manifest) assert.ok((await readFile(resolve(root,entry.image))).length>0);
     assert.deepEqual(await evaluate(`[...document.querySelectorAll('main > section')].filter(s=>!s.hidden).map(s=>s.id||s.classList[0])`),
-        ['hero','announcement','couple','families','bride-gallery','story','event','activities','section','venue','album','dresscode','guest-notes','rsvp'],
-        'visible chapters follow the supplied reference');
+        ['hero','announcement','couple','our-moment','families','bride-gallery','story','event','activities','section','venue','album','dresscode','guest-notes','rsvp'],
+        'visible chapters include the couple cutout scene');
     assert.equal(await evaluate(`document.querySelectorAll('#story .story-list li').length`),6);
     assert.equal(await evaluate(`document.querySelectorAll('#activities .activity-grid article').length`),4);
     await evaluate(`document.querySelector('#couple .text-link').click()`);
@@ -245,9 +257,14 @@ try {
     assert.doesNotMatch(after,/class="invitation-wing/,'ornate gatefold is removed');
     assert.match(after,/assets\/vay-cuoi\.mp3/,'existing background audio is retained');
     await evaluate(`updateMusicState(true)`);
+    assert.equal(await evaluate(`document.querySelector('#music').dataset.label`),'Tắt nhạc');
+    assert.equal(await evaluate(`getComputedStyle(document.querySelector('#music .ui-icon')).animationName`),'music-note-dance');
     assert.equal(await evaluate(`document.querySelector('#music').getAttribute('aria-pressed')`),'true');
     assert.equal(await evaluate(`document.querySelectorAll('#music svg.ui-icon').length`),1);
     await evaluate(`updateMusicState(false)`);
+    assert.equal(await evaluate(`document.querySelector('#music').dataset.label`),'Bật nhạc');
+    assert.equal(await evaluate(`getComputedStyle(document.querySelector('#music .ui-icon')).animationName`),'none');
+    assert.ok(await evaluate(`document.querySelector('#music svg').innerHTML.includes('M3 3l18 18')`),'muted icon has a diagonal slash');
     assert.equal(await evaluate(`document.querySelectorAll('#music svg.ui-icon').length`),1);
     assert.deepEqual(errors,[]);
     await cdp('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});

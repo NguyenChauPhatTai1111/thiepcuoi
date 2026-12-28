@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Tai Nhan Wedding//Invitation//VI
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:phat-tai-my-nhan-20270313@wedding.local
+DTSTAMP:20261228T000000Z
+DTSTART:20270313T103000Z
+DTEND:20270313T130000Z
+SUMMARY:Tiệc cưới Phát Tài & Mỹ Nhàn
+LOCATION:The Adora Grandview - 421 Ngô Gia Tự\, Phường An Đông\, 
+ TP. Hồ Chí Minh
+DESCRIPTION:Đón khách lúc 17:30\; khai tiệc lúc 18:00 (giờ Việ
+ t Nam).\nBản đồ: https://maps.app.goo.gl/koJ1szEudwkDDtRN7
+URL:https://maps.app.goo.gl/koJ1szEudwkDDtRN7
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Tiệc cưới Phát Tài & Mỹ Nhàn
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -100,10 +100,9 @@
     }
     form.addEventListener('submit',async event => {
         event.preventDefault();
-        if (submitting || !form.reportValidity()) return;
+        if (submitting) return;
         const data = Object.fromEntries(new FormData(form));
         data.name = data.name.trim(); data.message = data.message.trim();
-        if (!data.name) { status.textContent = 'Bạn điền tên trước khi gửi nhé.'; form.elements.name.focus(); return; }
         const fingerprint = JSON.stringify(data);
         if (pendingSubmission?.fingerprint !== fingerprint) {
             pendingSubmission = { fingerprint, id:crypto.randomUUID?.() || `wish-${Date.now()}-${Math.random().toString(36).slice(2)}` };

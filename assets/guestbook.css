@@ -24,6 +24,18 @@ main .wish-autoplay, main .wish-retry { border:0; border-bottom:1px solid #afb29
 main .rsvp .wish-privacy { font-size:10px; line-height:1.8; color:#8b8d80; margin:0; }
 main .rsvp .submit { background:#68705f; border-radius:2px; min-height:46px; }
 main .rsvp .submit:disabled { opacity:.6; cursor:wait; }
+main .rsvp .rsvp-optional { margin:0; font:400 12px/1.8 'DM Sans',Arial,sans-serif; color:#777d6c; }
+main .rsvp .rsvp-choice { min-width:0; margin:0; padding:0; border:0; }
+main .rsvp .rsvp-choice legend { padding:0; margin-bottom:12px; color:#606653; font:400 15px/1.6 'Old Standard TT',Georgia,serif; }
+.rsvp-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.rsvp-options label { position:relative; display:flex; cursor:pointer; min-width:0; }
+.rsvp-options input { position:absolute; width:1px; height:1px; opacity:0; }
+.rsvp-options span { display:flex; flex:1; flex-direction:column; justify-content:center; gap:5px; padding:17px 14px; min-height:80px; box-sizing:border-box; border:1px solid #bfc2b4; border-radius:12px; background:#ffffff26; color:#444b3b; font:400 16px/1.4 'Old Standard TT',Georgia,serif; transition:background .2s,border-color .2s,color .2s; }
+.rsvp-options small { font:400 10px/1.6 'DM Sans',Arial,sans-serif; opacity:.75; }
+.rsvp-options input:checked + span { background:#68705f; color:#fffdf5; border-color:#68705f; }
+.rsvp-options input:focus-visible + span { outline:2px solid #68705f; outline-offset:4px; }
+@media(hover:hover) { .rsvp-options label:hover span { border-color:#68705f; } }
+@media(max-width:360px) { .rsvp-options { gap:8px; } .rsvp-options span { padding:14px 10px; font-size:14px; } }
 .wish-viewport[hidden],.wish-autoplay[hidden],.wish-retry[hidden],.wish-clone[hidden] { display:none !important; }
 main #wishEmpty { color:#858878; font-size:14px; line-height:1.9; }
 @media(max-width:900px) {
