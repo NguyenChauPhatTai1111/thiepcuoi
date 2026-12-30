@@ -1,55 +1,61 @@
 (() => {
-    const button = document.querySelector('#invitationAutoscroll');
-    const label = button.querySelector('span');
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
-    let opened = false, enabled = false, frame = 0, lastTime = 0, position = 0, startTimer, waiting = false;
-    const blocked = () => document.hidden || document.body.classList.contains('lock') ||
-        !!document.querySelector('dialog[open], input:focus, textarea:focus, select:focus');
-    const update = () => {
-        button.setAttribute('aria-pressed', String(enabled));
-        label.textContent = enabled ? 'Tạm dừng cuộn' : 'Tự cuộn thiệp';
-        button.setAttribute('aria-label', enabled ? 'Tạm dừng tự cuộn thiệp' : 'Bật tự cuộn thiệp');
-    };
-    const stopFrame = () => { cancelAnimationFrame(frame); frame = 0; lastTime = 0; };
-    const pause = () => { clearTimeout(startTimer); waiting = false; enabled = false; stopFrame(); update(); };
+    const greeting = document.querySelector('#greeting');
+    const layer = document.querySelector('#heartLayer');
+    for (let i = 0; i < 32; i++) {
+        const heart = document.createElement('i');
+        heart.textContent = '♥';
+        heart.style.left = (i + Math.random()) * 100 / 32 + '%';
+        heart.style.fontSize = 10 + Math.random() * 15 + 'px';
+        heart.style.animationDuration = 8 + Math.random() * 9 + 's';
+        heart.style.animationDelay = -Math.random() * 17 + 's';
+        layer.append(heart);
+    }
+    layer.append(document.createElement('b'), document.createElement('b'));
+
+    let opened = false, frame, timer, last, position, holding = false;
+    const blocked = () => !opened || holding || motion.matches || document.hidden ||
+        document.body.classList.contains('lock') ||
+        document.querySelector('dialog[open], input:focus, textarea:focus, select:focus, [contenteditable]:focus');
     function step(now) {
-        if (!enabled || blocked()) { stopFrame(); return; }
+        if (blocked()) return;
         const end = document.documentElement.scrollHeight - innerHeight;
-        if (lastTime) position += Math.min(now - lastTime, 64) * .032;
-        lastTime = now;
-        window.scrollTo({ top:Math.min(position, end), behavior:'instant' });
-        if (position >= end - 1) { pause(); return; }
-        frame = requestAnimationFrame(step);
+        position += Math.min(now - last, 64) * .032;
+        last = now;
+        window.scrollTo({top: Math.min(position, end), behavior:'instant'});
+        if (position < end) frame = requestAnimationFrame(step);
     }
-    const sync = () => {
-        if (!opened || !enabled || waiting || blocked()) { stopFrame(); return; }
-        if (!frame) { position = scrollY; lastTime = 0; frame = requestAnimationFrame(step); }
-    };
-    function start() {
-        if (opened) return;
-        opened = true; button.hidden = false; enabled = !motion.matches; update();
-        waiting = true;
-        startTimer = setTimeout(() => { waiting = false; sync(); }, 2200);
+    function pause() {
+        clearTimeout(timer);
+        cancelAnimationFrame(frame);
+        if (!opened) return;
+        timer = setTimeout(() => {
+            if (blocked()) return;
+            position = scrollY;
+            last = performance.now();
+            frame = requestAnimationFrame(step);
+        }, 3000);
     }
-    button.addEventListener('click', () => {
-        if (enabled) pause();
-        else { enabled = true; update(); sync(); }
-    });
-    window.addEventListener('wheel', pause, { passive:true });
-    document.addEventListener('invitation:pause-scroll', pause);
-    document.addEventListener('pointerdown', event => { if (!event.target.closest?.('#invitationAutoscroll')) pause(); }, { passive:true });
-    document.addEventListener('keydown', event => {
-        if (['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' ','Tab','Enter','Escape'].includes(event.key) && !event.target.closest?.('#invitationAutoscroll')) pause();
-    });
-    document.addEventListener('focusin', event => { if (event.target.matches?.('input, textarea, select')) pause(); });
-    document.addEventListener('click', event => { if (event.target.closest?.('a')) pause(); });
+    document.addEventListener('invitation:opened', () => {
+        opened = true;
+        greeting.showModal();
+        setTimeout(() => greeting.close(), 4200);
+    }, {once:true});
+    for (const type of ['wheel','pointermove','touchmove','keydown','focusin','focusout','close','invitation:pause-scroll']) {
+        document.addEventListener(type, pause, {capture:true, passive:true});
+    }
+    document.addEventListener('pointerdown', () => { holding = true; pause(); });
+    for (const type of ['pointerup','pointercancel','blur']) {
+        window.addEventListener(type, () => { holding = false; pause(); });
+    }
     document.addEventListener('visibilitychange', () => {
-        document.body.classList.toggle('cinema-suspended', document.hidden); sync();
+        document.body.classList.toggle('cinema-suspended', document.hidden);
+        pause();
     });
-    new MutationObserver(sync).observe(document.body, { attributes:true, attributeFilter:['class'] });
-    document.addEventListener('invitation:opened', start, { once:true });
-    if (document.body.classList.contains('invite-opened')) start();
-    motion.addEventListener('change', () => { if (motion.matches) pause(); });
+    new MutationObserver(pause).observe(document.body, {attributeFilter:['class']});
+    motion.addEventListener('change', pause);
+    if (motion.matches) return;
+
 
     const targets = [...document.querySelectorAll('.couple-scene-copy > *, .couple-scene-art, .family-card, .eventgrid .card, .wedding-details, .bride-gallery-heading')];
     const reveal = target => { target.classList.add('cinema-visible'); observer?.unobserve(target); };
