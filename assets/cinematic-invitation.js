@@ -15,17 +15,20 @@
 
     const mobileInput = matchMedia('(pointer: coarse)');
     const pointers = new Set();
-    let opened = false, frame = 0, timer, last, position, activeTouches = 0;
+    let opened = false, frame = 0, timer, last, position, appliedScroll, activeTouches = 0;
     const blocked = () => !opened || activeTouches > 0 || pointers.size > 0 || motion.matches || document.hidden ||
         document.body.classList.contains('lock') ||
         document.querySelector('dialog[open], input:focus, textarea:focus, select:focus, [contenteditable]:focus');
     function step(now) {
         frame = 0;
         if (blocked()) return;
+        const currentScroll = scrollY;
+        if (currentScroll !== appliedScroll) position = currentScroll;
         const end = document.documentElement.scrollHeight - innerHeight;
         position += Math.min(now - last, 64) * .032;
         last = now;
         window.scrollTo({top: Math.min(position, end), behavior:'instant'});
+        appliedScroll = scrollY;
         if (position < end) frame = requestAnimationFrame(step);
     }
     function pause() {
@@ -36,10 +39,10 @@
         timer = setTimeout(() => {
             if (blocked()) return;
             if (scrollY + innerHeight >= document.documentElement.scrollHeight - 1) return;
-            position = scrollY;
+            position = appliedScroll = scrollY;
             last = performance.now();
             frame = requestAnimationFrame(step);
-        }, mobileInput.matches ? 10000 : 3000);
+        }, mobileInput.matches ? 50000 : 3000);
     }
     document.addEventListener('invitation:opened', () => {
         opened = true;

@@ -1,0 +1,56 @@
+.typewriter-original {
+    position:absolute;
+    width:1px;
+    height:1px;
+    padding:0;
+    margin:-1px;
+    overflow:hidden;
+    clip-path:inset(50%);
+    white-space:nowrap;
+}
+
+.typewriter-tail {
+    color:transparent;
+    text-shadow:none;
+    forced-color-adjust:none;
+}
+
+.typewriter-tail[data-caret]::before {
+    content:'';
+    position:absolute;
+    width:1px;
+    height:.9em;
+    margin-top:.25em;
+    background:#94624f;
+}
+
+.typewriter-seal {
+    display:inline-flex;
+    align-items:center;
+    gap:.55rem;
+    min-height:44px;
+    margin:.15rem .45rem;
+    padding:.35rem .85rem .35rem .5rem;
+    border:1px solid #b48e7f;
+    border-radius:99px;
+    background:#fff8ed;
+    color:#663f37;
+    font:600 .75rem/1.15 var(--font-body, sans-serif);
+    cursor:pointer;
+    vertical-align:middle;
+}
+
+.typewriter-seal::before {
+    content:'♥';
+    display:grid;
+    place-items:center;
+    inline-size:26px;
+    block-size:26px;
+    border:1px solid #a86d65;
+    border-radius:50%;
+    background:#824b48;
+    color:#fff4e5;
+    box-shadow:inset 0 0 0 2px #965c55;
+}
+
+.typewriter-seal:focus-visible { outline:2px solid #824b48; outline-offset:3px; }
