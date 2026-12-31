@@ -13,11 +13,14 @@
     }
     layer.append(document.createElement('b'), document.createElement('b'));
 
-    let opened = false, frame, timer, last, position, holding = false;
-    const blocked = () => !opened || holding || motion.matches || document.hidden ||
+    const mobileInput = matchMedia('(pointer: coarse)');
+    const pointers = new Set();
+    let opened = false, frame = 0, timer, last, position, activeTouches = 0;
+    const blocked = () => !opened || activeTouches > 0 || pointers.size > 0 || motion.matches || document.hidden ||
         document.body.classList.contains('lock') ||
         document.querySelector('dialog[open], input:focus, textarea:focus, select:focus, [contenteditable]:focus');
     function step(now) {
+        frame = 0;
         if (blocked()) return;
         const end = document.documentElement.scrollHeight - innerHeight;
         position += Math.min(now - last, 64) * .032;
@@ -28,26 +31,49 @@
     function pause() {
         clearTimeout(timer);
         cancelAnimationFrame(frame);
-        if (!opened) return;
+        frame = 0;
+        if (!opened || activeTouches > 0 || pointers.size > 0) return;
         timer = setTimeout(() => {
             if (blocked()) return;
+            if (scrollY + innerHeight >= document.documentElement.scrollHeight - 1) return;
             position = scrollY;
             last = performance.now();
             frame = requestAnimationFrame(step);
-        }, 3000);
+        }, mobileInput.matches ? 10000 : 3000);
     }
     document.addEventListener('invitation:opened', () => {
         opened = true;
         greeting.showModal();
         setTimeout(() => greeting.close(), 4200);
     }, {once:true});
-    for (const type of ['wheel','pointermove','touchmove','keydown','focusin','focusout','close','invitation:pause-scroll']) {
+    for (const type of ['wheel','pointermove','keydown','focusin','focusout','close','invitation:pause-scroll']) {
         document.addEventListener(type, pause, {capture:true, passive:true});
     }
-    document.addEventListener('pointerdown', () => { holding = true; pause(); });
-    for (const type of ['pointerup','pointercancel','blur']) {
-        window.addEventListener(type, () => { holding = false; pause(); });
+    for (const type of ['touchstart','touchmove','touchend','touchcancel']) {
+        window.addEventListener(type, event => {
+            activeTouches = event.touches.length;
+            pause();
+        }, {capture:true, passive:true});
     }
+    window.addEventListener('pointerdown', event => {
+        pointers.add(event.pointerId);
+        pause();
+    }, {capture:true, passive:true});
+    for (const type of ['pointerup','pointercancel']) {
+        window.addEventListener(type, event => {
+            pointers.delete(event.pointerId);
+            pause();
+        }, {capture:true, passive:true});
+    }
+    window.addEventListener('blur', () => {
+        pointers.clear();
+        activeTouches = 0;
+        pause();
+    });
+    window.addEventListener('scroll', () => {
+        // Count native momentum scrolling as activity after the finger lifts.
+        if (mobileInput.matches && !frame) pause();
+    }, {passive:true});
     document.addEventListener('visibilitychange', () => {
         document.body.classList.toggle('cinema-suspended', document.hidden);
         pause();
